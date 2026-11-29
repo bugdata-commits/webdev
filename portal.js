@@ -17,6 +17,16 @@
   const authForms=[...document.querySelectorAll('form[data-demo-form="auth"]')];
   const ticketForm=document.querySelector('form[data-demo-form="ticket"]');
   const userEmail=document.getElementById('signedInEmail');
+  const passwordRecoveryPanel=document.getElementById('passwordRecoveryPanel');
+  const passwordUpdateForm=document.getElementById('passwordUpdateForm');
+  let recoveryMode=new URLSearchParams(window.location.search).get('auth')==='recovery';
+  const showPasswordRecovery=()=>{
+    if(!passwordRecoveryPanel)return;
+    recoveryMode=true;
+    document.querySelectorAll('[data-auth-panel]').forEach(panel=>panel.hidden=true);
+    const tabs=document.querySelector('[data-auth-tabs]');if(tabs)tabs.hidden=true;
+    passwordRecoveryPanel.hidden=false;setAuthStatus('Recovery link verified. Choose a new password below.','');
+  };
   async function loadTickets(user){
     const list=document.getElementById('ticketList');
     if(!client||!list||!user)return;
@@ -29,7 +39,7 @@
   async function syncSession(){
     if(!client)return;
     const {data:{session}}=await client.auth.getSession();
-    if(session){setAuthStatus(`Signed in as ${session.user.email}`,'');if(userEmail)userEmail.textContent=session.user.email;await loadTickets(session.user)}
+    if(session){if(recoveryMode)showPasswordRecovery();else setAuthStatus(`Signed in as ${session.user.email}`,'');if(userEmail)userEmail.textContent=session.user.email;await loadTickets(session.user)}
     else setAuthStatus('Sign in to submit tickets and view your ticket history.','');
   }
   document.querySelectorAll('[data-auth-tabs]').forEach(group=>{
@@ -38,7 +48,11 @@
   });
   if(client){
     syncSession();
-    client.auth.onAuthStateChange((_event,session)=>{if(session)loadTickets(session.user);syncSession()});
+    client.auth.onAuthStateChange((event,session)=>{
+      if(event==='PASSWORD_RECOVERY'||(recoveryMode&&session))showPasswordRecovery();
+      if(session){if(userEmail)userEmail.textContent=session.user.email;window.setTimeout(()=>loadTickets(session.user),0);if(!recoveryMode)setAuthStatus(`Signed in as ${session.user.email}`,'')}
+      else if(!recoveryMode)setAuthStatus('Sign in to submit tickets and view your ticket history.','');
+    });
     if(authForms[0])authForms[0].addEventListener('submit',async e=>{
       e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type="submit"]');if(button?.disabled)return;
       const email=document.getElementById('signin-email').value.trim(),password=document.getElementById('signin-password').value,originalButtonText=button?.textContent;
@@ -74,8 +88,24 @@
       e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type="submit"]');if(button?.disabled)return;
       const email=document.getElementById('reset-email').value.trim(),originalButtonText=button?.textContent;
       if(button){button.disabled=true;button.textContent='Sending…'}form.setAttribute('aria-busy','true');setAuthStatus('Requesting password reset instructions…','');
-      try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});if(error){setAuthStatus(error.message,'status priority');return}setAuthStatus('If an account matches this email, password reset instructions have been requested. Check your inbox and Spam/Junk.','');}
+      try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:'https://bugdata.co.zw/support.html?auth=recovery'});if(error){setAuthStatus(error.message,'status priority');return}setAuthStatus('If an account matches this email, password reset instructions have been requested. Check your inbox and Spam/Junk.','');}
       catch(error){setAuthStatus(authFailureText('Password reset',error),'status priority')}
+      finally{form.removeAttribute('aria-busy');if(button){button.disabled=false;button.textContent=originalButtonText}}
+    });
+    if(passwordUpdateForm)passwordUpdateForm.addEventListener('submit',async e=>{
+      e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type="submit"]');if(button?.disabled)return;
+      const password=document.getElementById('password-new').value,confirmation=document.getElementById('password-confirm').value,originalButtonText=button?.textContent;
+      if(password.length<8){setAuthStatus('Choose a password with at least 8 characters.','status priority');return}
+      if(password!==confirmation){setAuthStatus('The passwords do not match. Enter them again.','status priority');return}
+      if(button){button.disabled=true;button.textContent='Updating password…'}form.setAttribute('aria-busy','true');setAuthStatus('Updating your password…','');
+      try{
+        const {error}=await client.auth.updateUser({password});
+        if(error){setAuthStatus(error.message,'status priority');return}
+        form.reset();recoveryMode=false;passwordRecoveryPanel.hidden=true;const tabs=document.querySelector('[data-auth-tabs]');if(tabs)tabs.hidden=false;
+        document.querySelector('[data-auth-panel="signin"]').hidden=false;document.querySelector('[data-auth-tabs] button[data-panel="signin"]')?.classList.add('active');
+        const cleanUrl=new URL(window.location.href);cleanUrl.searchParams.delete('auth');cleanUrl.hash='account';window.history.replaceState({},'',cleanUrl.toString());
+        setAuthStatus('Password updated. You can now sign in with your new password.','');
+      }catch(error){setAuthStatus(authFailureText('Password update',error),'status priority')}
       finally{form.removeAttribute('aria-busy');if(button){button.disabled=false;button.textContent=originalButtonText}}
     });
     if(ticketForm)ticketForm.addEventListener('submit',async e=>{e.preventDefault();const {data:{user}}=await client.auth.getUser();if(!user){setAuthStatus('Please sign in before submitting a ticket.','status priority');return}const payload={client_id:user.id,subject:document.getElementById('ticket-subject').value.trim(),category:document.getElementById('ticket-category').value,priority:document.getElementById('ticket-priority').value.toLowerCase().split(' ')[0]};const details=document.getElementById('ticket-details').value.trim();const {data:ticket,error}=await client.from('support_tickets').insert(payload).select('id').single();if(error){setAuthStatus(error.message,'status priority');return}const message=await client.from('ticket_messages').insert({ticket_id:ticket.id,author_id:user.id,body:details});if(message.error){setAuthStatus(message.error.message,'status priority');return}toast('Support ticket submitted.');ticketForm.reset();await loadTickets(user)});
