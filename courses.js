@@ -51,6 +51,7 @@
   try {
     if (window.supabase && window.BUGDATA_SUPABASE_URL && window.BUGDATA_SUPABASE_PUBLISHABLE_KEY) client = window.supabase.createClient(window.BUGDATA_SUPABASE_URL, window.BUGDATA_SUPABASE_PUBLISHABLE_KEY);
   } catch (error) { console.error('Could not initialize student account service.', error); }
+  const recordSignupActivity = async (payload) => { if (!client) return; const { error } = await client.from('signup_activity').insert(payload); if (error) console.warn('Course intent tracking failed.', error); };
   const pendingKey = 'bugdata-course-pending-v1';
   const keyFor = (kind) => `bugdata-course-${kind}-v1:${user?.id || 'visitor'}`;
   const readList = (key) => { try { const v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
@@ -93,6 +94,7 @@
   async function persistCourseRequest(id) {
     if (!catalog[id] || !user) return;
     const list = enrolled(); if (!list.includes(id)) list.push(id); writeList(keyFor('enrollments'), list);
+    await recordSignupActivity({ category: 'course', action: 'course_registration', email: user.email || null, full_name: user.user_metadata?.full_name || null, auth_user_id: user.id, detail: { course_id: id, course_title: catalog[id].title }, source: 'courses-interest' });
     // Keep a request marker on the authenticated account; access is still a preview, not payment confirmation.
     const existing = Array.isArray(user.user_metadata?.course_requests) ? user.user_metadata.course_requests : [];
     let accountSynced = true;
@@ -129,6 +131,7 @@
     setStatus('Creating your student account…');
     const { data, error } = await client.auth.signUp({ email, password, options: { data: { full_name: name, account_type: 'student', ...(pending ? { course_interest: pending } : {}) } } });
     if (error) { setStatus(error.message, 'error'); return; }
+    if (data.user) await recordSignupActivity({ category: 'course', action: 'signup', email, full_name: name, auth_user_id: data.user.id, detail: { course_id: pending && catalog[pending] ? pending : null, course_title: pending && catalog[pending] ? catalog[pending].title : null, account_type: 'student' }, source: 'courses-account' });
     if (data.session && data.user) { user = data.user; renderAuth(); if (pending && catalog[pending]) { localStorage.removeItem(pendingKey); await persistCourseRequest(pending); } else setStatus('Student account created. Choose a course to request a place.', 'success'); }
     else setStatus('Account created. Check your email for the confirmation link, then return here to sign in. Your selected course will remain on this device.', 'success');
   });

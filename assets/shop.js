@@ -14,10 +14,6 @@
     'cards-pvc-15': { name: 'Business card printing · PVC (15 cards)', price: 10, unit: 'per pack of 15' },
     'business-id': { name: 'Business ID card · design and printing', price: 2, unit: 'per card' },
     'card-holder': { name: 'Business card holder', price: 2, unit: 'each' },
-    'content-piece': { name: 'Content creation · one piece (up to four revisions)', price: 4.5, unit: 'per piece' },
-    'business-flyer': { name: 'Business flyer · up to four revisions', price: 4.5, unit: 'per flyer' },
-    'video-20': { name: 'Video design · 20 seconds', price: 10, unit: 'per video' },
-    'video-60': { name: 'Video design · one minute', price: 20, unit: 'per video' }
   };
 
   const menu = document.getElementById('bdMenu');

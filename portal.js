@@ -27,6 +27,7 @@
     const tabs=document.querySelector('[data-auth-tabs]');if(tabs)tabs.hidden=true;
     passwordRecoveryPanel.hidden=false;setAuthStatus('Recovery link verified. Choose a new password below.','');
   };
+  const recordSignupActivity=async(payload)=>{if(!client)return;const {error}=await client.from('signup_activity').insert(payload);if(error)console.warn('Signup intent tracking failed.',error);};
   async function loadTickets(user){
     const list=document.getElementById('ticketList');
     if(!client||!list||!user)return;
@@ -65,16 +66,17 @@
       e.preventDefault();
       const form=e.currentTarget,button=form.querySelector('button[type="submit"]');
       if(button?.disabled)return;
-      const name=document.getElementById('signup-name').value.trim(),business=document.getElementById('signup-business').value.trim(),email=document.getElementById('signup-email').value.trim(),password=document.getElementById('signup-password').value;
+      const name=document.getElementById('signup-name').value.trim(),business=document.getElementById('signup-business').value.trim(),intent=document.getElementById('signup-intent').value,email=document.getElementById('signup-email').value.trim(),password=document.getElementById('signup-password').value;
       if(password.length<8){setAuthStatus('Choose a password with at least 8 characters.','status priority');return}
       const originalButtonText=button?.textContent;
       if(button){button.disabled=true;button.textContent='Creating account…'}
       form.setAttribute('aria-busy','true');setAuthStatus('Submitting your signup request…','');
       try{
-        const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:name,business_name:business}}});
+        const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:name,business_name:business,signup_intent:intent}}});
         if(error){setAuthStatus(error.message,'status priority');return}
         if(!data?.user){setAuthStatus('Supabase returned no account record, so signup was not confirmed. Please try again or contact support.','status priority');return}
         if(Array.isArray(data.user.identities)&&data.user.identities.length===0){setAuthStatus('This email may already be registered. Try signing in or use Forgot password. If you just submitted a signup, check your inbox for a confirmation message.','status priority');return}
+        await recordSignupActivity({category:intent,action:'signup',email,full_name:name,business_name:business,auth_user_id:data.user.id,detail:{account_type:'client',intent},source:'support-account'});
         if(data.session){setAuthStatus('Account created and signed in.','');await syncSession();return}
         setAuthStatus(`Signup request accepted for ${email}. If email confirmation is required, check your inbox and Spam/Junk for a confirmation link.`,'');
       }catch(error){
