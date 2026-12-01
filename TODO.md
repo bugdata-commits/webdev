@@ -10,4 +10,4 @@
 - [x] Add `public.signup_activity` to the active Supabase project with constrained product/course/service/system categories, action types, indexes, RLS and insert-only browser access.
 - [x] Add client signup intent selection and persist the selected category in Supabase Auth metadata and signup activity records.
 - [x] Record student account creation and course registration interest with category `course`, the selected course and the authenticated user where available.
-- [ ] Commit the completed changes and push them to `origin/main`; verify the published GitHub Pages/custom-domain response.
+- [x] Commit the completed changes and push them to `origin/main`; verify the published GitHub Pages/custom-domain response.
