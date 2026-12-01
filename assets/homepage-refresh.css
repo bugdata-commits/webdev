@@ -110,11 +110,12 @@
   .bd-home .nav-links.open { display: flex; }
   .bd-home .nav-links a { min-height: 46px; border-bottom: 1px solid rgba(255,255,255,.1); }
   .bd-home .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
-  .bd-home .hero { min-height: 0; padding: 0; }
-  .bd-home .hero-grid { min-height: 0; grid-template-columns: 1fr; gap: 0; }
+  .bd-home .hero { min-height: 520px; padding: 0; }
+  .bd-home .hero::before { background: linear-gradient(90deg, rgba(16,44,55,.84) 0%, rgba(16,44,55,.68) 58%, rgba(16,44,55,.4) 100%); }
+  .bd-home .hero-grid { min-height: 520px; grid-template-columns: 1fr; gap: 0; }
   .bd-home .hero-copy-block { max-width: 620px; padding: 38px 0 24px; }
-  .bd-home .hero-visual { position: relative; inset: auto; width: 100%; height: clamp(420px,80vw,560px); margin: 0; }
-  .bd-home .hero-visual img { object-position: center; background: #102c37; }
+  .bd-home .hero-visual { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+  .bd-home .hero-visual img { object-position: 88% center; background: #102c37; }
   .bd-home .hero h1 { max-width: 14ch; }
   .bd-home .challenge-grid { gap: 22px; }
   .bd-home .pillar-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -135,6 +136,8 @@
   .bd-home .menu-btn { min-width: 42px; min-height: 42px; padding-inline: 7px; }
   .bd-home .nav-links { top: 64px; }
   .bd-home .hero-copy-block { padding: 36px 0 22px; }
+  .bd-home .hero::before { background: linear-gradient(90deg, rgba(16,44,55,.78) 0%, rgba(16,44,55,.68) 58%, rgba(16,44,55,.48) 100%); }
+  .bd-home .hero-visual img { object-fit: cover; object-position: 80% 36%; }
   .bd-home .hero h1 { font-size: clamp(2.65rem,13vw,4.2rem); }
   .bd-home .lead { font-size: 1.08rem; }
   .bd-home .actions { display: grid; grid-template-columns: 1fr; }
