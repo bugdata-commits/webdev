@@ -13,6 +13,15 @@
   };
   const client=hasSupabase?window.supabase.createClient(window.BUGDATA_SUPABASE_URL,window.BUGDATA_SUPABASE_PUBLISHABLE_KEY,{global:{fetch:timeoutFetch}}):null;
   const setAuthStatus=(message,kind='')=>{const el=document.getElementById('authStatus');if(el){el.textContent=message;el.className='notice '+kind}};
+  const authTabs=document.querySelector('[data-auth-tabs]');
+  const authPanels=[...document.querySelectorAll('[data-auth-panel]')];
+  const authenticatedActions=document.getElementById('authenticatedActions');
+  const setAuthenticatedView=(signedIn)=>{
+    if(authTabs)authTabs.hidden=signedIn;
+    if(authenticatedActions)authenticatedActions.hidden=!signedIn;
+    authPanels.forEach(panel=>{panel.hidden=signedIn||panel.dataset.authPanel!=='signin'});
+    if(!signedIn){authTabs?.querySelectorAll('button[data-panel]').forEach(button=>button.classList.toggle('active',button.dataset.panel==='signin'))}
+  };
   const authFailureText=(action,error)=>timedOutRequests.has(error)?`${action} timed out. Check your connection before trying again.`:`${action} failed: ${error?.message||'a network error occurred'}. Check your connection and try again.`;
   const authForms=[...document.querySelectorAll('form[data-demo-form="auth"]')];
   const ticketForm=document.querySelector('form[data-demo-form="ticket"]');
@@ -40,8 +49,8 @@
   async function syncSession(){
     if(!client)return;
     const {data:{session}}=await client.auth.getSession();
-    if(session){if(recoveryMode)showPasswordRecovery();else setAuthStatus(`Signed in as ${session.user.email}`,'');if(userEmail)userEmail.textContent=session.user.email;await loadTickets(session.user)}
-    else setAuthStatus('Sign in to submit tickets and view your ticket history.','');
+    if(session){if(recoveryMode)showPasswordRecovery();else{setAuthenticatedView(true);setAuthStatus(`Signed in as ${session.user.email}`,'')}if(userEmail)userEmail.textContent=session.user.email;await loadTickets(session.user)}
+    else{setAuthenticatedView(false);setAuthStatus('Sign in to submit tickets and view your ticket history.','');}
   }
   document.querySelectorAll('[data-auth-tabs]').forEach(group=>{
     const buttons=group.querySelectorAll('button[data-panel]');const panels=group.parentElement.querySelectorAll('[data-auth-panel]');
@@ -50,9 +59,15 @@
   if(client){
     syncSession();
     client.auth.onAuthStateChange((event,session)=>{
-      if(event==='PASSWORD_RECOVERY'||(recoveryMode&&session))showPasswordRecovery();
-      if(session){if(userEmail)userEmail.textContent=session.user.email;window.setTimeout(()=>loadTickets(session.user),0);if(!recoveryMode)setAuthStatus(`Signed in as ${session.user.email}`,'')}
-      else if(!recoveryMode)setAuthStatus('Sign in to submit tickets and view your ticket history.','');
+      if(event==='PASSWORD_RECOVERY'||(recoveryMode&&session)){showPasswordRecovery();return}
+      if(session){setAuthenticatedView(true);if(userEmail)userEmail.textContent=session.user.email;window.setTimeout(()=>loadTickets(session.user),0);setAuthStatus(`Signed in as ${session.user.email}`,'')}
+      else if(!recoveryMode){setAuthenticatedView(false);setAuthStatus('Sign in to submit tickets and view your ticket history.','');}
+    });
+    document.getElementById('signOutButton')?.addEventListener('click',async()=>{
+      const button=document.getElementById('signOutButton');if(button)button.disabled=true;
+      const {error}=await client.auth.signOut();
+      if(error){setAuthStatus(`Sign-out failed: ${error.message}`,'status priority');if(button)button.disabled=false;return}
+      setAuthenticatedView(false);setAuthStatus('You have been signed out.','');
     });
     if(authForms[0])authForms[0].addEventListener('submit',async e=>{
       e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type="submit"]');if(button?.disabled)return;
