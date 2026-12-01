@@ -174,3 +174,15 @@
 .bd-home .header-cart .cart-count[hidden] { display: none; }
 .bd-home .menu-btn { width: 44px; min-width: 44px; height: 44px; padding: 0; }
 .bd-home .menu-btn svg { display: block; width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+/* Give the footer a deliberate, centered stack on phone-sized screens. */
+@media (max-width: 620px) {
+  .bd-home .site-footer { text-align: center; }
+  .bd-home .footer-grid { grid-template-columns: 1fr; gap: 22px; }
+  .bd-home .footer-grid > div { width: 100%; max-width: 36ch; margin-inline: auto; text-align: center; }
+  .bd-home .footer-grid > div:first-child p { max-width: 34ch; margin: 0 auto; }
+  .bd-home .site-footer h2 { text-align: center; }
+  .bd-home .site-footer a:not(.footer-brand) { display: flex; width: fit-content; max-width: 100%; min-height: 44px; margin-inline: auto; align-items: center; justify-content: center; padding: 4px 0; text-align: center; }
+  .bd-home .footer-brand { margin-inline: auto; }
+  .bd-home .legal { max-width: 36ch; margin-inline: auto; text-align: center; }
+}
