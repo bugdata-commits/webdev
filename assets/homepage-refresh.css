@@ -51,7 +51,14 @@
 .bd-home .actions { display: flex; flex-wrap: wrap; gap: 11px; }
 .bd-home .hero-note { max-width: 43ch; margin: 16px 0 0; color: #a9cbc3; font-size: .92rem; }
 .bd-home .hero-visual { position: absolute; inset: 0; z-index: 0; margin: 0; pointer-events: none; }
-.bd-home .hero-visual img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 78% center; }
+.bd-home .hero-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 74% center; }
+
+.bd-home .signal-strip { color: #fff; background: #082d38; border-block: 1px solid rgba(143,227,200,.18); }
+.bd-home .signal-strip .wrap { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.bd-home .signal-strip p { display: flex; flex-direction: column; gap: 3px; min-height: 82px; margin: 0; padding: 17px 22px; border-left: 1px solid rgba(255,255,255,.24); }
+.bd-home .signal-strip p:first-child { border-left: 0; padding-left: 0; }
+.bd-home .signal-strip strong { color: var(--home-mint); font: 700 1.02rem/1.25 var(--home-heading); }
+.bd-home .signal-strip span { color: #d2e4df; font-size: .85rem; }
 
 .bd-home .section { padding: clamp(50px,7vw,74px) 0; }
 .bd-home .section h2, .bd-home .community h2 { max-width: 22ch; color: var(--home-ink); font-size: clamp(2rem,4.5vw,3rem); }
@@ -115,7 +122,7 @@
   .bd-home .hero-grid { min-height: 520px; grid-template-columns: 1fr; gap: 0; }
   .bd-home .hero-copy-block { max-width: 620px; padding: 38px 0 24px; }
   .bd-home .hero-visual { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
-  .bd-home .hero-visual img { object-position: 88% center; background: #102c37; }
+  .bd-home .hero-visual img { object-position: 80% center; background: #102c37; }
   .bd-home .hero h1 { max-width: 14ch; }
   .bd-home .challenge-grid { gap: 22px; }
   .bd-home .pillar-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -143,6 +150,9 @@
   .bd-home .actions { display: grid; grid-template-columns: 1fr; }
   .bd-home .actions .btn { width: 100%; }
   .bd-home .section { padding: 50px 0; }
+  .bd-home .signal-strip .wrap { grid-template-columns: 1fr; padding-block: 7px; }
+  .bd-home .signal-strip p, .bd-home .signal-strip p:first-child { min-height: 0; padding: 12px 0 12px 14px; border-left: 2px solid rgba(143,227,200,.55); border-bottom: 1px solid rgba(255,255,255,.12); }
+  .bd-home .signal-strip p:last-child { border-bottom: 0; }
   .bd-home .challenge-grid, .bd-home .proof-grid, .bd-home .steps, .bd-home .cta-inner { grid-template-columns: 1fr; }
   .bd-home .challenge-grid { gap: 25px; }
   .bd-home .pillar-list { grid-template-columns: 1fr; }
