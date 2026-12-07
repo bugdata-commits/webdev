@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loading Bugdata…</title>
+    <script>
+      (function () {
+        var requested = location.pathname + location.search + location.hash;
+        try {
+          sessionStorage.setItem("bugdata-pages-redirect", requested);
+        } catch (_) {
+          // Continue to the home page when storage is unavailable.
+        }
+        location.replace("/");
+      })();
+    </script>
+  </head>
+  <body>Loading Bugdata…</body>
+</html>
