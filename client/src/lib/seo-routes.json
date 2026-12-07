@@ -1,0 +1,58 @@
+{
+  "/": {
+    "title": "Make your business work smarter | Bugdata Investments",
+    "description": "Practical systems, digital foundations and business growth for Zimbabwean businesses."
+  },
+  "/solutions": {
+    "title": "Business solutions | Bugdata Investments",
+    "description": "Explore practical operations, digital foundation and business growth services for Zimbabwean businesses."
+  },
+  "/solutions/operations": {
+    "title": "Business operations and automation | Bugdata Investments",
+    "description": "Improve workflows, customer follow-up and everyday operations with thoughtful automation and human oversight."
+  },
+  "/solutions/digital": {
+    "title": "Websites and digital foundations | Bugdata Investments",
+    "description": "Build a clear, accessible digital home for your business with websites, applications and integrations."
+  },
+  "/solutions/growth": {
+    "title": "Business growth and marketing | Bugdata Investments",
+    "description": "Improve search visibility, useful content and customer communication with practical digital marketing support."
+  },
+  "/work": {
+    "title": "Selected work and concepts | Bugdata Investments",
+    "description": "Explore a live vehicle-discovery product and clearly labelled Bugdata product concepts."
+  },
+  "/about": {
+    "title": "About Bugdata Investments | Practical business systems",
+    "description": "Learn about Bugdata's process-first approach to business operations, digital foundations and practical technology."
+  },
+  "/pricing": {
+    "title": "Pricing and project scope | Bugdata Investments",
+    "description": "Review Bugdata's indicative service prices and confirm the scope, billing unit and inclusions for your project."
+  },
+  "/resources": {
+    "title": "Resources and learning | Bugdata Investments",
+    "description": "Find practical resources and links to Bugdata's existing course and student portal."
+  },
+  "/contact": {
+    "title": "Start a project | Contact Bugdata Investments",
+    "description": "Tell Bugdata what is slowing your business down and start a practical conversation about next steps."
+  },
+  "/support": {
+    "title": "Support and client portal | Bugdata Investments",
+    "description": "Find Bugdata contact options or continue to the existing client portal for account, order and support features."
+  },
+  "/products": {
+    "title": "Business products and online shop | Bugdata Investments",
+    "description": "Explore Bugdata business products and continue to the existing online shop for current product and order options."
+  },
+  "/privacy": {
+    "title": "Privacy information | Bugdata Investments",
+    "description": "Read how Bugdata's static project enquiry form prepares a message for WhatsApp and what happens when you send it."
+  },
+  "/terms": {
+    "title": "Website terms | Bugdata Investments",
+    "description": "Review general information about Bugdata services, project scope, reference prices and third-party costs."
+  }
+}

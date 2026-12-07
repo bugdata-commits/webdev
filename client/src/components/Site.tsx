@@ -9,22 +9,25 @@ export function Mark() {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [location] = useLocation();
-  const close = () => setOpen(false);
+  const currentPath = location === "/" ? "/" : location.replace(/\/+$/, "");
+  const close = () => { setOpen(false); setSolutionsOpen(false); };
   useEffect(() => close(), [location]);
 
   return (
     <header className="header">
       <div className="nav-wrap">
         <Link href="/" className="brand" aria-label="Bugdata Investments home"><img className="brand-logo" src="/images/bugdata-logo.png" width={58} height={63} alt="" /><span className="brand-name"><strong>Bugdata</strong><small>INVESTMENTS</small></span></Link>
-        <button className="menu-button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
-        <nav className={open ? "nav open" : "nav"} aria-label="Main navigation">
-          <Link onClick={close} href="/">Home</Link>
-          <div className="nav-group"><Link onClick={close} href="/solutions">Solutions <ChevronDown size={13}/></Link><div className="dropdown">{[["/solutions/operations","Operations systems"],["/solutions/digital","Digital foundations"],["/solutions/growth","Business growth"]].map(item=><Link key={item[0]} href={item[0]} onClick={close}><b>{item[1]}</b><small>Practical help for growing businesses.</small></Link>)}</div></div>
-          <Link onClick={close} href="/work">Our work</Link>
-          <Link onClick={close} href="/about">About</Link>
-          <Link onClick={close} href="/pricing">Pricing</Link>
-          <Link onClick={close} href="/resources">Resources</Link>
+        <button ref={menuButtonRef} type="button" className="menu-button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
+        <nav id="site-navigation" className={open ? "nav open" : "nav"} aria-label="Main navigation" onKeyDown={(event) => { if (event.key === "Escape" && open) { event.preventDefault(); close(); if (menuButtonRef.current?.getClientRects().length) menuButtonRef.current.focus(); } }}>
+          <Link onClick={close} href="/" aria-current={currentPath === "/" ? "page" : undefined}>Home</Link>
+          <div className={`nav-group${solutionsOpen ? " submenu-open" : ""}`}><Link onClick={close} href="/solutions" aria-current={currentPath === "/solutions" ? "page" : undefined}>Solutions <ChevronDown size={13}/></Link><button type="button" className="submenu-toggle" aria-label={solutionsOpen ? "Close solutions submenu" : "Open solutions submenu"} aria-expanded={solutionsOpen} aria-controls="solutions-menu" onClick={() => setSolutionsOpen((value) => !value)}><ChevronDown size={16}/></button><div id="solutions-menu" className="dropdown"><Link href="/solutions" onClick={close}><b>All solutions</b><small>See the full range of practical support.</small></Link>{[["/solutions/operations","Operations systems"],["/solutions/digital","Digital foundations"],["/solutions/growth","Business growth"]].map(item=><Link key={item[0]} href={item[0]} onClick={close}><b>{item[1]}</b><small>Practical help for growing businesses.</small></Link>)}</div></div>
+          <Link onClick={close} href="/work" aria-current={currentPath.startsWith("/work") ? "page" : undefined}>Our work</Link>
+          <Link onClick={close} href="/about" aria-current={currentPath === "/about" ? "page" : undefined}>About</Link>
+          <Link onClick={close} href="/pricing" aria-current={currentPath === "/pricing" ? "page" : undefined}>Pricing</Link>
+          <Link onClick={close} href="/resources" aria-current={currentPath === "/resources" ? "page" : undefined}>Resources</Link>
           <Link className="nav-mobile-extra" onClick={close} href="/support">Support</Link>
           <Link className="button button-dark nav-cta" href="/contact" onClick={close}>Start a project <ArrowUpRight size={15}/></Link>
         </nav>
@@ -39,7 +42,7 @@ export function Footer() {
       <div className="footer-main">
         <div><Link href="/" className="brand brand-footer" aria-label="Bugdata Investments home"><img className="brand-logo" src="/images/bugdata-logo.png" width={58} height={63} alt="" /><span className="brand-name"><strong>Bugdata</strong><small>INVESTMENTS</small></span></Link><p>Practical systems for Zimbabwean businesses.<br/>Technology that helps good work move forward.</p><a className="footer-phone" href="tel:+263717051860">+263 71 705 1860</a><br/><a className="footer-phone" href="tel:+263782067259">+263 78 206 7259</a></div>
         <div><h4>Explore</h4><Link href="/solutions">Solutions</Link><Link href="/work">Our work</Link><Link href="/about">About Bugdata</Link><Link href="/pricing">Pricing</Link><Link href="/resources">Resources &amp; learning</Link></div>
-        <div><h4>Services</h4><Link href="/solutions/operations">Operations systems</Link><Link href="/solutions/digital">Digital foundations</Link><Link href="/solutions/growth">Business growth</Link><Link href="/products">Business products</Link><Link href="/support">Support</Link></div>
+        <div><h4>Services</h4><Link href="/solutions/operations">Operations systems</Link><Link href="/solutions/digital">Digital foundations</Link><Link href="/solutions/growth">Business growth</Link><Link href="/products">Business products &amp; shop</Link><Link href="/resources">Courses &amp; learning</Link><Link href="/support">Support &amp; client portal</Link></div>
         <div className="footer-action"><span className="eyebrow">ONE PROCESS AT A TIME</span><h3>Where is work getting stuck?</h3><Link className="footer-link" href="/contact">Start a project <ArrowUpRight size={15}/></Link><a className="footer-link" href="tel:+263717051860">Call Bugdata <ArrowUpRight size={15}/></a><a className="footer-link" href="https://wa.me/263717051860" target="_blank" rel="noreferrer">WhatsApp Bugdata <ArrowUpRight size={15}/></a></div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Bugdata Investments</span><span>Built around better ways of working.</span><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div></div>
@@ -66,19 +69,24 @@ export const pillars = [
   { n: "03", eyebrow: "BUSINESS GROWTH", title: "Help the right customers find you.", desc: "Strengthen your visibility with practical digital experiences and communication.", href: "/solutions/growth", image: "growth", list: ["Content & social support", "Search visibility", "Email marketing", "Promotional design"] },
 ];
 
-export const projects = [
-  { title: "Completed project", status: "COMPLETED PROJECT PLACEHOLDER", cat: "Website", desc: "Replace with a verified Bugdata project, authorised client name and actual screenshot before publication.", tone: "project-one" },
-  { title: "In-development project", status: "IN DEVELOPMENT PLACEHOLDER", cat: "Business system", desc: "Replace with an approved current project and a truthful summary of what is being built.", tone: "project-two" },
-  { title: "Concept demonstration", status: "CONCEPT PLACEHOLDER", cat: "Digital experience", desc: "Clearly label experimental demonstrations; never present a concept as completed client work.", tone: "project-three" },
+type Project = { title: string; status: string; cat: string; desc: string; tone: string; image?: string; imageAlt?: string; href: string; linkLabel: string; external: boolean };
+export const projects: Project[] = [
+  { title: "Car Finder", status: "LIVE PRODUCT", cat: "Vehicle discovery", desc: "A live vehicle-discovery platform for cars for sale and rent across Zimbabwe.", tone: "project-one", image: "/images/carfinder-project.webp", imageAlt: "Car Finder website with vehicle search for Zimbabwe", href: "https://carfinder.co.zw/", linkLabel: "Explore Car Finder", external: true },
+  { title: "StockPilot", status: "PRODUCT CONCEPT", cat: "Retail operations", desc: "A proposed stock and sales tool for shops to track day-to-day retail activity. This is a concept, not a client launch.", tone: "project-two", href: "/contact", linkLabel: "Discuss retail systems", external: false },
+  { title: "Bugdata Agentic OS", status: "WORKING CONCEPT", cat: "AI-assisted operations", desc: "An evolving interface concept for coordinating AI-assisted workflows while keeping people in control.", tone: "project-three", href: "/contact", linkLabel: "Discuss an operations workflow", external: false },
 ];
 
 export function Rail({ children, label }: { children: React.ReactNode; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  return <div className="rail-wrap"><div className="rail-controls"><button aria-label={`Scroll ${label} left`} onClick={() => ref.current?.scrollBy({ left: -360, behavior: "smooth" })}><ChevronLeft/></button><button aria-label={`Scroll ${label} right`} onClick={() => ref.current?.scrollBy({ left: 360, behavior: "smooth" })}><ChevronRight/></button></div><div className="rail" aria-label={label} ref={ref}>{children}</div></div>;
+  const id = label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const scroll = (left: number) => ref.current?.scrollBy({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  return <div className="rail-wrap"><p className="rail-hint" id={`${id}-hint`}>Swipe, scroll or use the arrow buttons to explore.</p><div className="rail-controls"><button aria-label={`Scroll ${label} left`} aria-controls={id} onClick={() => scroll(-360)}><ChevronLeft/></button><button aria-label={`Scroll ${label} right`} aria-controls={id} onClick={() => scroll(360)}><ChevronRight/></button></div><div className="rail" id={id} role="region" aria-roledescription="carousel" aria-label={label} aria-describedby={`${id}-hint`} tabIndex={0} ref={ref}>{children}</div></div>;
 }
 
 export function ProjectCard({ project }: { project: typeof projects[number] }) {
-  return <article className="project-card"><div className={`project-art ${project.tone}`}><div className="project-window"><span/><span/><span/><div className="window-lines"><i/><i/><i/><i/></div><div className="window-block"/></div><span className="status-tag">{project.status}</span></div><div className="project-copy"><span className="eyebrow">{project.cat}</span><h3>{project.title}</h3><p>{project.desc}</p><Link className="text-link" href="/work">Explore Bugdata work <ArrowUpRight size={15}/></Link></div></article>;
+  const visual = project.image ? <img className="project-image" src={project.image} alt={project.imageAlt} loading="lazy" decoding="async"/> : <div className="project-window" aria-hidden="true"><span/><span/><span/><div className="window-lines"><i/><i/><i/><i/></div><div className="window-block"/></div>;
+  const link = project.external ? <a className="text-link" href={project.href} target="_blank" rel="noopener noreferrer">{project.linkLabel} <ArrowUpRight size={15}/><span className="sr-only"> (opens in a new tab)</span></a> : <Link className="text-link" href={project.href}>{project.linkLabel} <ArrowUpRight size={15}/></Link>;
+  return <article className="project-card"><div className={`project-art ${project.tone}`}>{visual}<span className="status-tag">{project.status}</span></div><div className="project-copy"><span className="eyebrow">{project.cat}</span><h3>{project.title}</h3><p>{project.desc}</p>{link}</div></article>;
 }
 
 export function PillarCard({ item }: { item: typeof pillars[number] }) {
