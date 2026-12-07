@@ -16,16 +16,17 @@ export function Header() {
   return (
     <header className="header">
       <div className="nav-wrap">
-        <Link href="/" className="brand" aria-label="Bugdata home"><Mark/><span>bugdata<span className="brand-dot">.</span></span></Link>
+        <Link href="/" className="brand" aria-label="Bugdata Investments home"><img className="brand-logo" src="/images/bugdata-logo.png" width={58} height={63} alt="" /><span className="brand-name"><strong>Bugdata</strong><small>INVESTMENTS</small></span></Link>
         <button className="menu-button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
         <nav className={open ? "nav open" : "nav"} aria-label="Main navigation">
+          <Link onClick={close} href="/">Home</Link>
           <div className="nav-group"><Link onClick={close} href="/solutions">Solutions <ChevronDown size={13}/></Link><div className="dropdown">{[["/solutions/operations","Operations systems"],["/solutions/digital","Digital foundations"],["/solutions/growth","Business growth"]].map(item=><Link key={item[0]} href={item[0]} onClick={close}><b>{item[1]}</b><small>Practical help for growing businesses.</small></Link>)}</div></div>
-          <a href="/ai-automation.html" onClick={close}>Systems</a>
-          <a href="/shop.html" onClick={close}>Shop</a>
-          <a href="/courses.html" onClick={close}>Courses</a>
-          <a href="/process.html" onClick={close}>Process</a>
-          <a href="/support.html" onClick={close}>Support</a>
-          <a className="button button-dark nav-cta" href="/start-project.html" onClick={close}>Start a project <ArrowUpRight size={15}/></a>
+          <Link onClick={close} href="/work">Our work</Link>
+          <Link onClick={close} href="/about">About</Link>
+          <Link onClick={close} href="/pricing">Pricing</Link>
+          <Link onClick={close} href="/resources">Resources</Link>
+          <Link className="nav-mobile-extra" onClick={close} href="/support">Support</Link>
+          <Link className="button button-dark nav-cta" href="/contact" onClick={close}>Start a project <ArrowUpRight size={15}/></Link>
         </nav>
       </div>
     </header>
@@ -36,10 +37,10 @@ export function Footer() {
   return (
     <footer className="footer"><div className="container">
       <div className="footer-main">
-        <div><Link href="/" className="brand brand-footer"><Mark/><span>bugdata<span className="brand-dot">.</span></span></Link><p>Practical systems for Zimbabwean businesses.<br/>Technology that helps good work move forward.</p><a className="footer-phone" href="tel:+263717051860">+263 71 705 1860</a><br/><a className="footer-phone" href="tel:+263782067259">+263 78 206 7259</a></div>
-        <div><h4>Explore</h4><Link href="/solutions">Solutions</Link><Link href="/our-work.html">Our work</Link><Link href="/about">About Bugdata</Link><Link href="/pricing">Pricing</Link><Link href="/faq.html">Frequently asked questions</Link><Link href="/resources">Resources</Link></div>
-        <div><h4>Client services</h4><a href="/shop.html">Shop &amp; orders</a><a href="/courses.html">Courses &amp; student portal</a><a href="/support.html">Client support &amp; account</a><a href="/process.html">How we work</a><a href="/ai-automation.html">Automation systems</a></div>
-        <div className="footer-action"><span className="eyebrow">ONE PROCESS AT A TIME</span><h3>Where is work getting stuck?</h3><a className="footer-link" href="/start-project.html">Project enquiry form <ArrowUpRight size={15}/></a><Link className="footer-link" href="/contact">Contact via WhatsApp <ArrowUpRight size={15}/></Link><a className="footer-link" href="https://wa.me/263717051860" target="_blank" rel="noreferrer">WhatsApp Bugdata <ArrowUpRight size={15}/></a></div>
+        <div><Link href="/" className="brand brand-footer" aria-label="Bugdata Investments home"><img className="brand-logo" src="/images/bugdata-logo.png" width={58} height={63} alt="" /><span className="brand-name"><strong>Bugdata</strong><small>INVESTMENTS</small></span></Link><p>Practical systems for Zimbabwean businesses.<br/>Technology that helps good work move forward.</p><a className="footer-phone" href="tel:+263717051860">+263 71 705 1860</a><br/><a className="footer-phone" href="tel:+263782067259">+263 78 206 7259</a></div>
+        <div><h4>Explore</h4><Link href="/solutions">Solutions</Link><Link href="/work">Our work</Link><Link href="/about">About Bugdata</Link><Link href="/pricing">Pricing</Link><Link href="/resources">Resources &amp; learning</Link></div>
+        <div><h4>Services</h4><Link href="/solutions/operations">Operations systems</Link><Link href="/solutions/digital">Digital foundations</Link><Link href="/solutions/growth">Business growth</Link><Link href="/products">Business products</Link><Link href="/support">Support</Link></div>
+        <div className="footer-action"><span className="eyebrow">ONE PROCESS AT A TIME</span><h3>Where is work getting stuck?</h3><Link className="footer-link" href="/contact">Start a project <ArrowUpRight size={15}/></Link><a className="footer-link" href="tel:+263717051860">Call Bugdata <ArrowUpRight size={15}/></a><a className="footer-link" href="https://wa.me/263717051860" target="_blank" rel="noreferrer">WhatsApp Bugdata <ArrowUpRight size={15}/></a></div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Bugdata Investments</span><span>Built around better ways of working.</span><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div></div>
     </div></footer>
