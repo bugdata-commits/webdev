@@ -64,3 +64,179 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .footer-main > div:not(:first-child) a { min-height: 44px; }
 }
 .footer a:focus-visible, .footer button:focus-visible { outline-color: var(--mint); }
+
+
+/* Photo-led hero: use Bugdata's existing local-business photograph as the canvas for the highlighted copy. */
+.hero {
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-height: min(760px, calc(100svh - 82px));
+  margin: 0;
+  padding: 72px max(24px, calc((100vw - 1220px) / 2));
+  display: flex;
+  align-items: center;
+  background: #132a23;
+}
+.hero-image-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  height: auto;
+}
+.hero-image-wrap > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(12, 31, 25, .96) 0%, rgba(12, 31, 25, .84) 35%, rgba(12, 31, 25, .42) 65%, rgba(12, 31, 25, .10) 100%),
+    linear-gradient(0deg, rgba(8, 22, 17, .46) 0%, transparent 52%);
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 660px;
+  padding-left: 0;
+  color: #fff;
+}
+.hero .eyebrow {
+  color: #e0e9de;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+}
+.hero .eyebrow > i,
+.hero-pills i {
+  background: #c8ef91;
+}
+.hero h1 {
+  max-width: 12ch;
+  margin: 23px 0 18px;
+  color: #fff;
+  font-size: clamp(58px, 7vw, 94px);
+  line-height: .96;
+  letter-spacing: -.055em;
+}
+.hero h1 em {
+  color: #d5f2a2;
+}
+.hero-lead {
+  max-width: 520px;
+  color: #edf2e9;
+  font-size: 17px;
+  line-height: 1.68;
+}
+.hero-actions {
+  gap: 12px;
+  margin: 29px 0 0;
+}
+.hero-actions .button {
+  min-height: 54px;
+  border-radius: 6px;
+}
+.hero .button-dark {
+  color: #16352b;
+  background: #d2f19e;
+  box-shadow: 0 8px 24px #07191045;
+}
+.hero .button-dark:hover {
+  background: #e3ffb8;
+}
+.hero .button-light {
+  color: #fff;
+  border-color: #ffffffa6;
+  background: #ffffff12;
+}
+.hero .button-light:hover {
+  background: #ffffff25;
+}
+.hero-pills {
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 27px;
+  color: #e6eee4;
+  font-size: 11px;
+}
+.hero-side-label {
+  z-index: 2;
+  top: auto;
+  right: max(24px, calc((100vw - 1220px) / 2));
+  bottom: 24px;
+  padding: 10px 14px;
+  border: 1px solid #ffffff45;
+  border-radius: 999px;
+  background: #10251e9c;
+  color: #f1f5ed;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  writing-mode: horizontal-tb;
+  backdrop-filter: blur(10px);
+}
+@media (max-width: 900px) {
+  .hero {
+    padding-inline: 32px;
+  }
+  .hero-copy {
+    max-width: 590px;
+  }
+}
+@media (max-width: 680px) {
+  .hero {
+    width: 100%;
+    min-height: max(720px, min(900px, calc(100svh - 68px)));
+    padding: 36px 18px 34px;
+    align-items: flex-end;
+  }
+  .hero-image-wrap > img {
+    object-position: 68% center;
+  }
+  .hero::before {
+    background:
+      linear-gradient(180deg, rgba(8, 21, 16, .08) 0%, rgba(8, 21, 16, .22) 28%, rgba(8, 21, 16, .84) 57%, rgba(8, 21, 16, .98) 100%),
+      linear-gradient(90deg, rgba(8, 21, 16, .22), transparent 72%);
+  }
+  .hero-copy {
+    width: min(100%, 620px);
+    max-width: none;
+    margin-inline: auto;
+  }
+  .hero h1 {
+    margin: 17px 0 14px;
+    font-size: clamp(47px, 12.4vw, 62px);
+    line-height: .98;
+  }
+  .hero-lead {
+    max-width: 39ch;
+    font-size: 15.5px;
+    line-height: 1.62;
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    max-width: 360px;
+    margin-top: 22px;
+  }
+  .hero-actions .button {
+    width: 100%;
+    min-height: 54px;
+    justify-content: space-between;
+    padding-inline: 17px;
+  }
+  .hero-pills {
+    gap: 9px 14px;
+    margin-top: 17px;
+    font-size: 10px;
+  }
+  .hero-side-label {
+    display: none;
+  }
+}

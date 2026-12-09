@@ -18,8 +18,6 @@ export default function Home() {
         </div>
         <div className="hero-image-wrap">
           <img src={`${import.meta.env.BASE_URL}assets/images/bugdata-local-business-hero.webp`} alt="Zimbabwean small-business owners working together at a laptop" fetchPriority="high"/>
-          <div className="image-note"><span>BETTER SYSTEMS START WITH</span><b>Understanding the work.</b><ArrowRight/></div>
-          <div className="hero-image-index">01 <span>/ 03</span></div>
         </div>
         <div className="hero-side-label">PRACTICAL TECHNOLOGY. HUMAN PARTNERSHIP.</div>
       </section>
