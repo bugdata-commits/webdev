@@ -45,7 +45,7 @@ export function Footer() {
         <div><h4>Services</h4><Link href="/solutions/operations">Operations systems</Link><Link href="/solutions/digital">Digital foundations</Link><Link href="/solutions/growth">Business growth</Link><Link href="/products">Business products &amp; shop</Link><Link href="/resources">Courses &amp; learning</Link><Link href="/support/">Support &amp; client portal</Link></div>
         <div className="footer-action"><span className="eyebrow">ONE PROCESS AT A TIME</span><h3>Where is work getting stuck?</h3><Link className="footer-link" href="/contact">Start a project <ArrowUpRight size={15}/></Link><a className="footer-link" href="tel:+263717051860">Call Bugdata <ArrowUpRight size={15}/></a><a className="footer-link" href="https://wa.me/263717051860" target="_blank" rel="noreferrer">WhatsApp Bugdata <ArrowUpRight size={15}/></a></div>
       </div>
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} Bugdata Investments</span><span>Built around better ways of working.</span><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div></div>
+      <div className="footer-bottom"><span>© Bugdata Investments</span><span>Built around better ways of working.</span><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div></div>
     </div></footer>
   );
 }
@@ -83,7 +83,7 @@ export function Rail({ children, label }: { children: React.ReactNode; label: st
   const ref = useRef<HTMLDivElement>(null);
   const id = label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const scroll = (left: number) => ref.current?.scrollBy({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  return <div className="rail-wrap"><p className="rail-hint" id={`${id}-hint`}>Swipe, scroll or use the arrow buttons to explore.</p><div className="rail-controls"><button aria-label={`Scroll ${label} left`} aria-controls={id} onClick={() => scroll(-360)}><ChevronLeft/></button><button aria-label={`Scroll ${label} right`} aria-controls={id} onClick={() => scroll(360)}><ChevronRight/></button></div><div className="rail" id={id} role="region" aria-roledescription="carousel" aria-label={label} aria-describedby={`${id}-hint`} tabIndex={0} ref={ref}>{children}</div></div>;
+  return <div className="rail-wrap"><p className="rail-hint" id={`${id}-hint`}>Swipe or scroll to explore these cards.</p><div className="rail-controls"><button aria-label={`Scroll ${label} left`} aria-controls={id} onClick={() => scroll(-360)}><ChevronLeft/></button><button aria-label={`Scroll ${label} right`} aria-controls={id} onClick={() => scroll(360)}><ChevronRight/></button></div><div className="rail" id={id} role="region" aria-roledescription="carousel" aria-label={label} aria-describedby={`${id}-hint`} tabIndex={0} ref={ref}>{children}</div></div>;
 }
 
 export function ProjectCard({ project }: { project: typeof projects[number] }) {

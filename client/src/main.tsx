@@ -1,4 +1,4 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
 
@@ -20,4 +20,9 @@ try {
   // Storage may be disabled; the homepage still works without route restoration.
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+const mount = document.getElementById("root")!;
+if (mount.hasChildNodes()) {
+  hydrateRoot(mount, <App />);
+} else {
+  createRoot(mount).render(<App />);
+}

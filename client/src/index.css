@@ -725,3 +725,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     box-shadow: 0 0 0 7px rgba(240, 244, 237, .96), 0 0 0 12px rgba(112, 169, 132, .15), 0 8px 18px rgba(41, 94, 65, .18);
   }
 }
+
+
+/* Keep the home process readable on narrow phones; the steps no longer compete with the intro copy. */
+@media (max-width: 680px) {
+  .process-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .process-grid .process-steps {
+    width: 100%;
+  }
+}

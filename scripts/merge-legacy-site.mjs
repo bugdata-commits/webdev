@@ -1,6 +1,9 @@
 import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
+import { createServer } from "vite";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist", "public");
@@ -71,9 +74,25 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
 // Existing root route folders can contain output from an earlier build. After
 // importing legacy files, regenerate clean React entry points from this build's
 // index so no stale bundle or metadata can take precedence.
+const vite = await createServer({
+  configFile: path.join(root, "vite.config.ts"),
+  mode: "production",
+  appType: "custom",
+  server: { middlewareMode: true },
+  logLevel: "error",
+});
+const prerenderedPages = new Map();
+try {
+  const { default: App } = await vite.ssrLoadModule("/src/App.tsx");
+  for (const route of Object.keys(seoRoutes)) {
+    prerenderedPages.set(route, renderToString(createElement(App, { ssrPath: route })));
+  }
+} finally {
+  await vite.close();
+}
+
 for (const [route, meta] of Object.entries(seoRoutes)) {
-  if (route === "/") continue;
-  const canonicalPath = `${route}/`;
+  const canonicalPath = route === "/" ? "/" : `${route}/`;
   const canonicalUrl = `https://${domain}${canonicalPath}`;
   let html = builtIndex.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(meta.title)}</title>`);
   html = replaceMetaTag(html, "name", "description", meta.description);
@@ -83,6 +102,14 @@ for (const [route, meta] of Object.entries(seoRoutes)) {
   html = replaceMetaTag(html, "name", "twitter:title", meta.title);
   html = replaceMetaTag(html, "name", "twitter:description", meta.description);
   html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?\s*>/, `<link rel="canonical" href="${canonicalUrl}" />`);
+  const prerenderedBody = prerenderedPages.get(route);
+  if (!prerenderedBody) throw new Error(`No static HTML was generated for ${route}.`);
+  if (!/<div id="root"><\/div>/.test(html)) throw new Error(`Could not find the empty React root for ${route}.`);
+  html = html.replace(/<div id="root"><\/div>/, `<div id="root">${prerenderedBody}</div>`);
+  if (route === "/") {
+    await writeFile(path.join(output, "index.html"), html);
+    continue;
+  }
   const directory = path.join(output, route.replace(/^\/+|\/+$/g, ""));
   await mkdir(directory, { recursive: true });
   await writeFile(path.join(directory, "index.html"), html);
