@@ -882,43 +882,44 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   }
 }
 
-/* The user's transparent hourglass artwork sits behind the time-and-money headline. */
-.intro-heading {
+/* Let the emailed hourglass image cover the complete intro text block. */
+.intro-grid {
   position: relative;
   isolation: isolate;
-  min-height: 214px;
-}
-.intro-heading > .eyebrow,
-.intro-heading > h2 {
-  position: relative;
-  z-index: 1;
-}
-.intro-heading > h2 {
-  text-shadow: 0 1px 12px rgba(255, 255, 255, .78);
 }
 .intro-heading-art {
   position: absolute;
-  z-index: -1;
-  top: -24px;
-  right: -26px;
-  width: min(28vw, 340px);
-  height: auto;
-  opacity: .66;
-  object-fit: contain;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 58%;
+  opacity: .72;
   pointer-events: none;
   user-select: none;
-  filter: drop-shadow(0 12px 20px rgba(34, 65, 47, .10));
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 76%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 76%, transparent 100%);
+}
+.intro-grid::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12px -10px;
+  border: 1px solid rgba(255, 255, 255, .76);
+  border-radius: 20px;
+  background: linear-gradient(102deg, rgba(255, 255, 255, .58), rgba(255, 255, 255, .43) 54%, rgba(255, 255, 255, .56));
+  pointer-events: none;
+}
+.intro-heading > h2 {
+  text-shadow: 0 1px 12px rgba(255, 255, 255, .88);
 }
 @media (max-width: 680px) {
-  .intro-heading {
-    min-height: 206px;
-  }
   .intro-heading-art {
-    top: -7px;
-    right: -10px;
-    width: min(68vw, 265px);
-    opacity: .52;
+    object-position: 50% 50%;
+    opacity: .62;
+  }
+  .intro-grid::before {
+    inset: -8px -6px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .56), rgba(255, 255, 255, .46) 55%, rgba(255, 255, 255, .60));
   }
 }
