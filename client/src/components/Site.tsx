@@ -64,9 +64,9 @@ export function ButtonLink({ href, children, dark = false }: { href: string; chi
 }
 
 export const pillars = [
-  { n: "01", eyebrow: "OPERATIONS SYSTEMS", title: "Make everyday work flow better.", desc: "Improve how your business handles customers, information and the work in between.", href: "/solutions/operations", image: "ops", list: ["Workflow mapping", "Automation & AI assistants", "Customer enquiry management", "Lead and appointment follow-up"] },
+  { n: "01", eyebrow: "OPERATIONS SYSTEMS", title: "Automate sales and admin work.", desc: "Connect lead capture, follow-ups, routine admin and customer-service handoffs into systems your team can manage.", href: "/solutions/operations", image: "ops", list: ["Automated sales & lead follow-up", "Admin tasks & reminders", "Customer enquiry routing", "AI support with human handover"] },
   { n: "02", eyebrow: "DIGITAL FOUNDATIONS", title: "Build a digital home for your business.", desc: "Create clear, useful websites and tools customers can rely on.", href: "/solutions/digital", image: "digital", list: ["Business websites", "Web applications", "Bookings & e-commerce", "Hosting, care & integration"] },
-  { n: "03", eyebrow: "BUSINESS GROWTH", title: "Help the right customers find you.", desc: "Strengthen your visibility with practical digital experiences and communication.", href: "/solutions/growth", image: "growth", list: ["Content & social support", "Search visibility", "Email marketing", "Promotional design"] },
+  { n: "03", eyebrow: "GROWTH & PR SYSTEMS", title: "Help the right customers find you.", desc: "Pair digital marketing with practical PR and communication workflows that keep campaigns clear and consistent.", href: "/solutions/growth", image: "growth", list: ["PR & campaign workflows", "Content & social support", "Search visibility", "Email marketing"] },
 ];
 
 type Project = { title: string; status: string; cat: string; desc: string; tone: string; image?: string; imageAlt?: string; href: string; linkLabel: string; external: boolean };

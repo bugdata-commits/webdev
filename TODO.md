@@ -11,3 +11,9 @@
 - [x] Add client signup intent selection and persist the selected category in Supabase Auth metadata and signup activity records.
 - [x] Record student account creation and course registration interest with category `course`, the selected course and the authenticated user where available.
 - [x] Commit the completed changes and push them to `origin/main`; verify the published GitHub Pages/custom-domain response.
+
+## Service section update — 2026-12-10
+
+- [x] Reduce excess mobile whitespace around the homepage service-section heading and copy.
+- [x] Make the three homepage service cards horizontally scrollable with a clear swipe/scroll cue and accessible controls.
+- [x] Replace chatbot-only framing with practical automated sales, admin and PR-system examples, and include the intended time-and-cost benefit without promising guaranteed savings.
