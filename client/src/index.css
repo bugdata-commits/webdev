@@ -737,3 +737,59 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     width: 100%;
   }
 }
+
+
+/* Atom-inspired motion for the three service-card visuals. */
+.visual-orbit {
+  border-color: #ffffff40;
+  overflow: visible;
+}
+.visual-orbit::before,
+.visual-orbit::after {
+  border-color: #ffffff4d;
+}
+.visual-orbit i {
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 9px #c6ef8c99;
+}
+.visual-orbit i:nth-child(1) {
+  z-index: 2;
+  width: 17px;
+  height: 17px;
+  background: #c6ef8c;
+  box-shadow: 0 0 0 4px #c6ef8c26, 0 0 18px #c6ef8caa;
+  transform: translate(-50%, -50%);
+  animation: nucleus-pulse 2.8s ease-in-out infinite;
+}
+.visual-orbit i:nth-child(n + 2) {
+  transform: translate(-50%, -50%) rotate(0deg) translateX(var(--electron-radius));
+  animation: electron-orbit var(--electron-duration) linear infinite;
+}
+.visual-orbit i:nth-child(2) { --electron-radius: 55px; --electron-duration: 6s; }
+.visual-orbit i:nth-child(3) { --electron-radius: 39px; --electron-duration: 4.6s; animation-direction: reverse; }
+.visual-orbit i:nth-child(4) { --electron-radius: 20px; --electron-duration: 3.8s; }
+.pillar-grid .pillar-card:nth-child(2) .visual-orbit i:nth-child(2) { animation-delay: -1.4s; }
+.pillar-grid .pillar-card:nth-child(2) .visual-orbit i:nth-child(3) { animation-delay: -2.2s; }
+.pillar-grid .pillar-card:nth-child(2) .visual-orbit i:nth-child(4) { animation-delay: -0.8s; }
+.pillar-grid .pillar-card:nth-child(3) .visual-orbit i:nth-child(2) { animation-delay: -2.7s; }
+.pillar-grid .pillar-card:nth-child(3) .visual-orbit i:nth-child(3) { animation-delay: -1.1s; }
+.pillar-grid .pillar-card:nth-child(3) .visual-orbit i:nth-child(4) { animation-delay: -1.9s; }
+@keyframes electron-orbit {
+  from { transform: translate(-50%, -50%) rotate(0deg) translateX(var(--electron-radius)); }
+  to { transform: translate(-50%, -50%) rotate(360deg) translateX(var(--electron-radius)); }
+}
+@keyframes nucleus-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px #c6ef8c26, 0 0 18px #c6ef8c88; }
+  50% { box-shadow: 0 0 0 7px #c6ef8c18, 0 0 25px #c6ef8cbb; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visual-orbit i { animation: none !important; }
+  .visual-orbit i:nth-child(2) { transform: translate(calc(-50% + 55px), -50%); }
+  .visual-orbit i:nth-child(3) { transform: translate(calc(-50% + 39px), -50%); }
+  .visual-orbit i:nth-child(4) { transform: translate(calc(-50% + 20px), -50%); }
+}
