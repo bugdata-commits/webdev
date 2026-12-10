@@ -18,11 +18,15 @@
   const authenticatedActions=document.getElementById('authenticatedActions');
   const ticketStatus=document.getElementById('ticketStatus');
   const setTicketStatus=(message,kind='')=>{if(ticketStatus){ticketStatus.textContent=message;ticketStatus.className='notice '+kind;ticketStatus.hidden=!message}};
+  const authContext=document.body.dataset.authContext||'support-account';
+  const publicAccount=authContext==='public-account';
+  const requestedPanel=new URLSearchParams(window.location.search).get('mode');
+  let activeAuthPanel=['signin','signup','reset'].includes(requestedPanel)?requestedPanel:'signin';
   const setAuthenticatedView=(signedIn)=>{
     if(authTabs)authTabs.hidden=signedIn;
     if(authenticatedActions)authenticatedActions.hidden=!signedIn;
-    authPanels.forEach(panel=>{panel.hidden=signedIn||panel.dataset.authPanel!=='signin'});
-    if(!signedIn){authTabs?.querySelectorAll('button[data-panel]').forEach(button=>button.classList.toggle('active',button.dataset.panel==='signin'))}
+    authPanels.forEach(panel=>{panel.hidden=signedIn||panel.dataset.authPanel!==activeAuthPanel});
+    if(!signedIn){authTabs?.querySelectorAll('button[data-panel]').forEach(button=>button.classList.toggle('active',button.dataset.panel===activeAuthPanel))}
   };
   const authFailureText=(action,error)=>timedOutRequests.has(error)?`${action} timed out. Check your connection before trying again.`:`${action} failed: ${error?.message||'a network error occurred'}. Check your connection and try again.`;
   const authForms=[...document.querySelectorAll('form[data-demo-form="auth"]')];
@@ -52,24 +56,24 @@
     if(!client)return;
     const {data:{session}}=await client.auth.getSession();
     if(session){if(recoveryMode)showPasswordRecovery();else{setAuthenticatedView(true);setAuthStatus(`Signed in as ${session.user.email}`,'')}if(userEmail)userEmail.textContent=session.user.email;await loadTickets(session.user)}
-    else{setAuthenticatedView(false);setAuthStatus('Sign in to submit tickets and view your ticket history.','');}
+    else{setAuthenticatedView(false);setAuthStatus(publicAccount?'Create an account or sign in to continue.':'Sign in to submit tickets and view your ticket history.','');}
   }
   document.querySelectorAll('[data-auth-tabs]').forEach(group=>{
     const buttons=group.querySelectorAll('button[data-panel]');const panels=group.parentElement.querySelectorAll('[data-auth-panel]');
-    buttons.forEach(button=>button.addEventListener('click',()=>{buttons.forEach(item=>item.classList.toggle('active',item===button));panels.forEach(panel=>panel.hidden=panel.dataset.authPanel!==button.dataset.panel)}));
+    buttons.forEach(button=>button.addEventListener('click',()=>{activeAuthPanel=button.dataset.panel||'signin';buttons.forEach(item=>item.classList.toggle('active',item===button));panels.forEach(panel=>panel.hidden=panel.dataset.authPanel!==activeAuthPanel)}));
   });
   if(client){
     syncSession();
     client.auth.onAuthStateChange((event,session)=>{
       if(event==='PASSWORD_RECOVERY'||(recoveryMode&&session)){showPasswordRecovery();return}
       if(session){setAuthenticatedView(true);if(userEmail)userEmail.textContent=session.user.email;window.setTimeout(()=>loadTickets(session.user),0);setAuthStatus(`Signed in as ${session.user.email}`,'')}
-      else if(!recoveryMode){setAuthenticatedView(false);setAuthStatus('Sign in to submit tickets and view your ticket history.','');}
+      else if(!recoveryMode){setAuthenticatedView(false);setAuthStatus(publicAccount?'Create an account or sign in to continue.':'Sign in to submit tickets and view your ticket history.','');}
     });
     document.getElementById('signOutButton')?.addEventListener('click',async()=>{
       const button=document.getElementById('signOutButton');if(button)button.disabled=true;
       const {error}=await client.auth.signOut();
       if(error){setAuthStatus(`Sign-out failed: ${error.message}`,'status priority');if(button)button.disabled=false;return}
-      setAuthenticatedView(false);setAuthStatus('You have been signed out.','');
+      activeAuthPanel='signin';setAuthenticatedView(false);setAuthStatus('You have been signed out.','');
     });
     if(authForms[0])authForms[0].addEventListener('submit',async e=>{
       e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type="submit"]');if(button?.disabled)return;
@@ -93,7 +97,7 @@
         if(error){setAuthStatus(error.message,'status priority');return}
         if(!data?.user){setAuthStatus('Supabase returned no account record, so signup was not confirmed. Please try again or contact support.','status priority');return}
         if(Array.isArray(data.user.identities)&&data.user.identities.length===0){setAuthStatus('This email may already be registered. Try signing in or use Forgot password. If you just submitted a signup, check your inbox for a confirmation message.','status priority');return}
-        await recordSignupActivity({category:intent,action:'signup',email,full_name:name,business_name:business,auth_user_id:data.user.id,detail:{account_type:'client',intent},source:'support-account'});
+        await recordSignupActivity({category:intent,action:'signup',email,full_name:name,business_name:business,auth_user_id:data.user.id,detail:{account_type:'client',intent},source:authContext});
         if(data.session){setAuthStatus('Account created and signed in.','');await syncSession();return}
         setAuthStatus(`Signup request accepted for ${email}. If email confirmation is required, check your inbox and Spam/Junk for a confirmation link.`,'');
       }catch(error){
@@ -107,7 +111,7 @@
       e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type="submit"]');if(button?.disabled)return;
       const email=document.getElementById('reset-email').value.trim(),originalButtonText=button?.textContent;
       if(button){button.disabled=true;button.textContent='Sending…'}form.setAttribute('aria-busy','true');setAuthStatus('Requesting password reset instructions…','');
-      try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:'https://bugdata.co.zw/support.html?auth=recovery'});if(error){setAuthStatus(error.message,'status priority');return}setAuthStatus('If an account matches this email, password reset instructions have been requested. Check your inbox and Spam/Junk.','');}
+      try{const returnPath=window.location.pathname.endsWith('/account.html')?'/account.html':'/support.html';const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:`${window.location.origin}${returnPath}?auth=recovery`});if(error){setAuthStatus(error.message,'status priority');return}setAuthStatus('If an account matches this email, password reset instructions have been requested. Check your inbox and Spam/Junk.','');}
       catch(error){setAuthStatus(authFailureText('Password reset',error),'status priority')}
       finally{form.removeAttribute('aria-busy');if(button){button.disabled=false;button.textContent=originalButtonText}}
     });

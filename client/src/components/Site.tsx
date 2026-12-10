@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useRef, useState, useEffect } from "react";
-import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Menu, ShoppingCart, UserRound, X } from "lucide-react";
 import { usePageMeta } from "@/lib/metadata";
 
 export function Mark() {
@@ -10,11 +10,29 @@ export function Mark() {
 export function Header() {
   const [open, setOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [location] = useLocation();
   const currentPath = location === "/" ? "/" : location.replace(/\/+$/, "");
   const close = () => { setOpen(false); setSolutionsOpen(false); };
   useEffect(() => close(), [location]);
+  useEffect(() => {
+    const refreshCart = () => {
+      try {
+        const items = JSON.parse(window.localStorage.getItem("bugdata-shop-cart-v1") || "[]");
+        setCartCount(Array.isArray(items) ? items.reduce((total, item) => total + (Number.isInteger(item?.quantity) && item.quantity > 0 ? item.quantity : 0), 0) : 0);
+      } catch { setCartCount(0); }
+    };
+    refreshCart();
+    window.addEventListener("storage", refreshCart);
+    window.addEventListener("pageshow", refreshCart);
+    window.addEventListener("focus", refreshCart);
+    return () => {
+      window.removeEventListener("storage", refreshCart);
+      window.removeEventListener("pageshow", refreshCart);
+      window.removeEventListener("focus", refreshCart);
+    };
+  }, []);
 
   return (
     <header className="header">
@@ -28,9 +46,16 @@ export function Header() {
           <Link onClick={close} href="/about" aria-current={currentPath === "/about" ? "page" : undefined}>About</Link>
           <Link onClick={close} href="/pricing" aria-current={currentPath === "/pricing" ? "page" : undefined}>Pricing</Link>
           <Link onClick={close} href="/resources" aria-current={currentPath === "/resources" ? "page" : undefined}>Resources</Link>
+          <a className="nav-static-link" href="/shop.html" onClick={close}>Shop</a>
           <Link className="nav-mobile-extra" onClick={close} href="/support/" aria-current={currentPath === "/support" ? "page" : undefined}>Support</Link>
-          <Link className="button button-dark nav-cta" href="/contact" onClick={close}>Start a project <ArrowUpRight size={15}/></Link>
+          <a className="nav-mobile-extra" href="/account.html" onClick={close}>Sign up / log in</a>
+          <a className="nav-mobile-extra" href="/shop.html#shop-cart" onClick={close}>View cart{cartCount ? ` (${cartCount})` : ""}</a>
+          <a className="button button-dark nav-cta" href="/account.html?mode=signup" onClick={close}>Get started <ArrowUpRight size={15}/></a>
         </nav>
+        <div className="header-actions" aria-label="Account and cart">
+          <a className="header-action" href="/account.html" aria-label="Sign up or log in" title="Sign up or log in"><UserRound size={18}/><span>Account</span></a>
+          <a className="header-action header-cart" href="/shop.html#shop-cart" aria-label={`View cart${cartCount ? `, ${cartCount} ${cartCount === 1 ? "item" : "items"}` : ""}`} title="View cart"><ShoppingCart size={18}/><span>Cart</span>{cartCount > 0 && <span className="header-cart-count" aria-hidden="true">{cartCount}</span>}</a>
+        </div>
       </div>
     </header>
   );

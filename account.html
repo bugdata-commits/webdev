@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a2f">
+  <meta name="description" content="Create or access your Bugdata account to begin a project journey or return to your account.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Sign up or log in | Bugdata Investments</title>
+  <link rel="canonical" href="https://bugdata.co.zw/account.html">
+  <link rel="icon" type="image/png" href="assets/bugdata-logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="assets/account-page.css">
+</head>
+<body class="account-page" data-auth-context="public-account">
+  <a class="skip-link" href="#main">Skip to account access</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="Bugdata Investments home"><img src="assets/bugdata-logo.png" alt="" width="48" height="52"><span>BUGDATA<small>PROCESS · SYSTEMS · GROWTH</small></span></a>
+      <nav class="account-header-actions" aria-label="Quick links">
+        <a href="/shop.html">Shop</a>
+        <a href="/shop.html#shop-cart">Cart</a>
+      </nav>
+    </div>
+  </header>
+  <main class="main" id="main">
+    <div class="wrap">
+      <section class="hero">
+        <span class="eyebrow">Your Bugdata account</span>
+        <h1>Start your project with a <span class="gradient">clear next step.</span></h1>
+        <p>Create an account to begin, or sign in to continue. Use the same account for the Bugdata services that require client access.</p>
+      </section>
+      <section class="account-layout" id="account" aria-label="Account access and onboarding information">
+        <div class="panel account-form-panel">
+          <div class="portal-kicker"><div><span class="eyebrow">Account access</span><h2>Sign up or sign in.</h2></div><span class="status open">Supabase Auth</span></div>
+          <div id="authStatus" class="notice" role="status" aria-live="polite">Create an account or sign in to continue.</div>
+          <div id="authenticatedActions" class="auth-session-actions" hidden>
+            <p>You are signed in to your Bugdata account. Return to the website to continue exploring Bugdata services.</p>
+            <button id="signOutButton" class="button ghost" type="button">Sign out</button>
+          </div>
+          <div class="auth-tabs" data-auth-tabs aria-label="Choose account action">
+            <button class="active" type="button" data-panel="signin">Sign in</button>
+            <button type="button" data-panel="signup">Create account</button>
+            <button type="button" data-panel="reset">Forgot password</button>
+          </div>
+          <div data-auth-panel="signin">
+            <form class="form" data-demo-form="auth">
+              <div class="field"><label for="signin-email">Email address</label><input id="signin-email" type="email" required autocomplete="email" placeholder="you@business.com"></div>
+              <div class="field"><label for="signin-password">Password</label><input id="signin-password" type="password" required autocomplete="current-password" placeholder="Your password"></div>
+              <div class="form-actions"><button class="button" type="submit">Sign in</button><span class="muted">Secure sign-in is enabled.</span></div>
+            </form>
+          </div>
+          <div data-auth-panel="signup" hidden>
+            <form class="form" data-demo-form="auth">
+              <div class="field"><label for="signup-name">Full name</label><input id="signup-name" type="text" required autocomplete="name" placeholder="Your name"></div>
+              <div class="field"><label for="signup-business">Business name <span class="muted">(optional)</span></label><input id="signup-business" type="text" autocomplete="organization" placeholder="Your business"></div>
+              <div class="field"><label for="signup-intent">What brings you here?</label><select id="signup-intent" required><option value="service">I am interested in services</option><option value="system">I need help improving an operation</option><option value="product">I want to buy a physical product</option><option value="course">I want to sign up for a course</option></select></div>
+              <div class="field"><label for="signup-email">Email address</label><input id="signup-email" type="email" required autocomplete="email" placeholder="you@business.com"></div>
+              <div class="field"><label for="signup-password">Password</label><input id="signup-password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></div>
+              <div class="form-actions"><button class="button" type="submit">Create account</button></div>
+              <p class="muted">Signup uses your name, email, optional business name and selected interest to create your account and record signup activity in Supabase. Read our <a href="/privacy/">privacy information</a>.</p>
+            </form>
+          </div>
+          <div data-auth-panel="reset" hidden>
+            <form class="form" data-demo-form="auth">
+              <div class="notice">Enter your account email and we’ll request password reset instructions.</div>
+              <div class="field"><label for="reset-email">Account email</label><input id="reset-email" type="email" required autocomplete="email" placeholder="you@business.com"></div>
+              <div class="form-actions"><button class="button" type="submit">Send reset link</button></div>
+            </form>
+          </div>
+          <div id="passwordRecoveryPanel" class="notice" hidden>
+            <span class="eyebrow">Password recovery</span><h3>Set a new password</h3><p>Choose a new password for your Bugdata account.</p>
+            <form id="passwordUpdateForm" class="form">
+              <div class="field"><label for="password-new">New password</label><input id="password-new" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></div>
+              <div class="field"><label for="password-confirm">Confirm new password</label><input id="password-confirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Enter it again"></div>
+              <div class="form-actions"><button class="button" type="submit">Update password</button></div>
+            </form>
+          </div>
+        </div>
+        <aside class="panel account-onboarding-panel">
+          <span class="eyebrow">What happens next</span>
+          <h2>A straightforward start.</h2>
+          <p>Create your account with your name, email and project interest. You can then discuss the work with Bugdata and continue to the relevant service or support area.</p>
+          <ul class="list">
+            <li><div><strong>Your account</strong><small>Shared Supabase Auth sign-in for supported Bugdata services.</small></div></li>
+            <li><div><strong>Your project interest</strong><small>Your selected interest is recorded with the account signup activity.</small></div></li>
+          </ul>
+          <p class="account-help">Need help? <a href="https://wa.me/263717051860" target="_blank" rel="noopener noreferrer">Contact Bugdata on WhatsApp</a>.</p>
+        </aside>
+      </section>
+    </div>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>© <span id="year">2026</span> Bugdata Investments</span><span><a href="/">Return to website</a> · <a href="/support.html">Client support</a></span></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="portal.js"></script>
+  <script>const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -115,6 +115,10 @@
     {
       "path": "/terms",
       "title": "Terms"
+    },
+    {
+      "path": "/account.html",
+      "title": "Bugdata account"
     }
   ]
 }

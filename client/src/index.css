@@ -923,3 +923,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     background: linear-gradient(180deg, rgba(255, 255, 255, .56), rgba(255, 255, 255, .46) 55%, rgba(255, 255, 255, .60));
   }
 }
+
+/* Public account and guest-cart shortcuts in the shared header. */
+.header-actions{display:flex;align-items:center;gap:5px;margin-left:14px;flex-shrink:0}.header-action{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:0 9px;border-radius:4px;color:#304139;font-size:11px;font-weight:700;white-space:nowrap}.header-action:hover{background:#eef1e8;color:#174b40}.header-action svg{flex:0 0 auto}.header-cart-count{position:absolute;top:1px;right:1px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#174b40;color:#fff;font-size:9px;line-height:16px;text-align:center}.nav-static-link{padding:8px 0}.nav-static-link:hover{color:#28705c}.nav-mobile-extra{color:#3d4742}
+@media(max-width:920px){.header-actions{gap:0;margin-left:4px}.header-action{width:42px;padding:0}.header-action>span:not(.header-cart-count){display:none}.header-cart-count{top:0;right:0}}
+@media(max-width:680px){.nav-wrap{gap:6px}.header-actions{margin-left:auto;margin-right:2px}.header-action{width:40px;min-width:40px}.nav-static-link{min-height:44px;display:flex;align-items:center;padding:12px}.nav-mobile-extra{min-height:44px!important;align-items:center;padding:12px!important}}
+@media(max-width:360px){.nav-wrap{width:calc(100% - 24px)}.brand{gap:0}.brand-name strong{font-size:12px}.brand-name small{font-size:6px}}
