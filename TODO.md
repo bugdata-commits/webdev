@@ -16,4 +16,4 @@
 
 - [x] Reduce the excess dark space at the bottom of the mobile hero, below the three service labels.
 - [x] Keep the services section in its existing two-cards-above, third-full-width layout; do not turn it into a horizontal carousel.
-- [x] Add the scroll reveal to the green-marked “A better way to work” section and place the time/money, sales, admin and PR systems messaging there.
+- [x] Add a visible, continuous, reduced-motion-aware text ticker inside the green-marked “A better way to work” section, and place the time/money, sales, admin and PR systems messaging there.

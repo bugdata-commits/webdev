@@ -23,6 +23,13 @@ export default function Home() {
       </section>
       <section className="intro-section intro-scroll-section">
         <div className="container intro-grid"><div><Eyebrow>A BETTER WAY TO WORK</Eyebrow><h2>Save time and money.<br/><em>Make work easier.</em></h2></div><div className="intro-text"><p>We build automated sales, admin and public-relations (PR) systems to capture enquiries, prompt follow-ups and reduce repetitive work. A chatbot can be one tool inside a wider system, designed to help your team save time and money.</p><Link className="text-link" href="/about">The way we work <ArrowUpRight size={15}/></Link></div></div>
+        <div className="container intro-marquee" role="group" aria-label="Business systems and outcomes">
+          <span className="sr-only">Save time and money. Automated sales systems. Admin workflows. Public relations systems. Lead follow-up.</span>
+          <div className="intro-marquee-window" aria-hidden="true"><div className="intro-marquee-track">
+            <div className="intro-marquee-group"><span>Save time and money</span><i/><span>Automated sales systems</span><i/><span>Admin workflows</span><i/><span>Public relations systems</span><i/><span>Lead follow-up</span><i/></div>
+            <div className="intro-marquee-group" aria-hidden="true"><span>Save time and money</span><i/><span>Automated sales systems</span><i/><span>Admin workflows</span><i/><span>Public relations systems</span><i/><span>Lead follow-up</span><i/></div>
+          </div></div>
+        </div>
         <div className="container value-row">{[["01","Understand the problem","Start with the work that repeats, waits or gets handed off."],["02","Build the right system","Choose people, process and technology to suit the situation."],["03","Improve how work gets done","Test the approach and keep improving with your team."]].map(x=><div className="value-card" key={x[0]}><span>{x[0]}</span><h3>{x[1]}</h3><p>{x[2]}</p></div>)}</div>
       </section>
       <section className="services-section"><div className="container section-head"><div><Eyebrow>THREE WAYS WE HELP</Eyebrow><h2>Better systems.<br/><em>More room to grow.</em></h2></div><p>Some businesses need a website. Others need to make daily work easier. We help you start with the need that matters most.</p></div><div className="container pillar-grid">{pillars.map(p=><PillarCard key={p.n} item={p}/>)}</div><div className="container service-all"><Link className="text-link" href="/solutions/">Explore all solutions <ArrowRight size={16}/></Link></div></section>
