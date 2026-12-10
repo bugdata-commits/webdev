@@ -19,10 +19,10 @@ export default function Home() {
         <div className="hero-image-wrap">
           <img src={`${import.meta.env.BASE_URL}assets/images/bugdata-local-business-hero.webp`} alt="Zimbabwean small-business owners working together at a laptop" fetchPriority="high"/>
         </div>
-        <div className="hero-side-label">PRACTICAL TECHNOLOGY. HUMAN PARTNERSHIP.</div>
+          <div className="hero-side-label">PRACTICAL TECHNOLOGY. HUMAN PARTNERSHIP.</div>
       </section>
       <section className="intro-section intro-scroll-section">
-        <div className="container intro-grid"><div><Eyebrow>A BETTER WAY TO WORK</Eyebrow><h2>Save time and money.<br/><em>Make work easier.</em></h2></div><div className="intro-text"><p>We build automated sales, admin and public-relations (PR) systems to capture enquiries, prompt follow-ups and reduce repetitive work. A chatbot can be one tool inside a wider system, designed to help your team save time and money.</p><Link className="text-link" href="/about">The way we work <ArrowUpRight size={15}/></Link></div></div>
+        <div className="container intro-grid"><div className="intro-heading"><Eyebrow>A BETTER WAY TO WORK</Eyebrow><h2>Save time and money.<br/><em>Make work easier.</em></h2><img className="intro-heading-art" src={`${import.meta.env.BASE_URL}images/time-money-hourglass.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async"/></div><div className="intro-text"><p>We build automated sales, admin and public-relations (PR) systems to capture enquiries, prompt follow-ups and reduce repetitive work. A chatbot can be one tool inside a wider system, designed to help your team save time and money.</p><Link className="text-link" href="/about">The way we work <ArrowUpRight size={15}/></Link></div></div>
         <div className="container intro-marquee" role="group" aria-label="Business systems and outcomes">
           <span className="sr-only">Save time and money. Automated sales systems. Admin workflows. Public relations systems. Lead follow-up.</span>
           <div className="intro-marquee-window" aria-hidden="true"><div className="intro-marquee-track">

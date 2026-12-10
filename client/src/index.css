@@ -881,3 +881,44 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     display: none;
   }
 }
+
+/* The user's transparent hourglass artwork sits behind the time-and-money headline. */
+.intro-heading {
+  position: relative;
+  isolation: isolate;
+  min-height: 214px;
+}
+.intro-heading > .eyebrow,
+.intro-heading > h2 {
+  position: relative;
+  z-index: 1;
+}
+.intro-heading > h2 {
+  text-shadow: 0 1px 12px rgba(255, 255, 255, .78);
+}
+.intro-heading-art {
+  position: absolute;
+  z-index: -1;
+  top: -24px;
+  right: -26px;
+  width: min(28vw, 340px);
+  height: auto;
+  opacity: .66;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 12px 20px rgba(34, 65, 47, .10));
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 76%, transparent 100%);
+}
+@media (max-width: 680px) {
+  .intro-heading {
+    min-height: 206px;
+  }
+  .intro-heading-art {
+    top: -7px;
+    right: -10px;
+    width: min(68vw, 265px);
+    opacity: .52;
+  }
+}
