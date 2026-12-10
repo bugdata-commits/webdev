@@ -12,8 +12,8 @@
 - [x] Record student account creation and course registration interest with category `course`, the selected course and the authenticated user where available.
 - [x] Commit the completed changes and push them to `origin/main`; verify the published GitHub Pages/custom-domain response.
 
-## Service section update — 2026-12-10
+## Hero and intro scroll refinement — 2026-12-10
 
-- [x] Reduce excess mobile whitespace around the homepage service-section heading and copy.
-- [x] Make the three homepage service cards horizontally scrollable with a clear swipe/scroll cue and accessible controls.
-- [x] Replace chatbot-only framing with practical automated sales, admin and PR-system examples, and include the intended time-and-cost benefit without promising guaranteed savings.
+- [x] Reduce the excess dark space at the bottom of the mobile hero, below the three service labels.
+- [x] Keep the services section in its existing two-cards-above, third-full-width layout; do not turn it into a horizontal carousel.
+- [x] Add the scroll reveal to the green-marked “A better way to work” section and place the time/money, sales, admin and PR systems messaging there.
