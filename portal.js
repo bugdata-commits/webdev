@@ -11,7 +11,7 @@
     catch(error){if(timedOut&&error&&(typeof error==='object'||typeof error==='function'))timedOutRequests.add(error);throw error}
     finally{window.clearTimeout(timer);parentSignal?.removeEventListener('abort',abortFromParent)}
   };
-  const client=hasSupabase?window.supabase.createClient(window.BUGDATA_SUPABASE_URL,window.BUGDATA_SUPABASE_PUBLISHABLE_KEY,{global:{fetch:timeoutFetch}}):null;
+  const client=hasSupabase?(window.BUGDATA_SUPABASE_CLIENT||(window.BUGDATA_SUPABASE_CLIENT=window.supabase.createClient(window.BUGDATA_SUPABASE_URL,window.BUGDATA_SUPABASE_PUBLISHABLE_KEY,{global:{fetch:timeoutFetch}}))):null;
   const setAuthStatus=(message,kind='')=>{const el=document.getElementById('authStatus');if(el){el.textContent=message;el.className='notice '+kind}};
   const authTabs=document.querySelector('[data-auth-tabs]');
   const authPanels=[...document.querySelectorAll('[data-auth-panel]')];
@@ -56,7 +56,7 @@
     if(!client)return;
     const {data:{session}}=await client.auth.getSession();
     if(session){if(recoveryMode)showPasswordRecovery();else{setAuthenticatedView(true);setAuthStatus(`Signed in as ${session.user.email}`,'')}if(userEmail)userEmail.textContent=session.user.email;await loadTickets(session.user)}
-    else{setAuthenticatedView(false);setAuthStatus(publicAccount?'Create an account or sign in to continue.':'Sign in to submit tickets and view your ticket history.','');}
+    else{setAuthenticatedView(false);setAuthStatus(publicAccount?'Create an account or sign in to continue.':'Account access is optional. Sign in to submit tickets and view your ticket history; checkout does not require an account.','');}
   }
   document.querySelectorAll('[data-auth-tabs]').forEach(group=>{
     const buttons=group.querySelectorAll('button[data-panel]');const panels=group.parentElement.querySelectorAll('[data-auth-panel]');
@@ -67,7 +67,7 @@
     client.auth.onAuthStateChange((event,session)=>{
       if(event==='PASSWORD_RECOVERY'||(recoveryMode&&session)){showPasswordRecovery();return}
       if(session){setAuthenticatedView(true);if(userEmail)userEmail.textContent=session.user.email;window.setTimeout(()=>loadTickets(session.user),0);setAuthStatus(`Signed in as ${session.user.email}`,'')}
-      else if(!recoveryMode){setAuthenticatedView(false);setAuthStatus(publicAccount?'Create an account or sign in to continue.':'Sign in to submit tickets and view your ticket history.','');}
+      else if(!recoveryMode){setAuthenticatedView(false);setAuthStatus(publicAccount?'Create an account or sign in to continue.':'Account access is optional. Sign in to submit tickets and view your ticket history; checkout does not require an account.','');}
     });
     document.getElementById('signOutButton')?.addEventListener('click',async()=>{
       const button=document.getElementById('signOutButton');if(button)button.disabled=true;
