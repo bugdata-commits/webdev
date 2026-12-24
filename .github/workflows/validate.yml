@@ -40,7 +40,8 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A -- index.html site-assets events sitemap.xml
+          git add -A -- index.html site-assets sitemap.xml
+          if [ -d events ]; then git add -A -- events; fi
           if ! git diff --cached --quiet; then
             git commit -m 'chore: publish generated website build [skip ci]'
             git push
