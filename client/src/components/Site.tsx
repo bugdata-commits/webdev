@@ -46,6 +46,7 @@ export function Header() {
           <Link onClick={close} href="/about" aria-current={currentPath === "/about" ? "page" : undefined}>About</Link>
           <Link onClick={close} href="/pricing" aria-current={currentPath === "/pricing" ? "page" : undefined}>Pricing</Link>
           <Link onClick={close} href="/resources" aria-current={currentPath === "/resources" ? "page" : undefined}>Resources</Link>
+          <Link onClick={close} href="/events/build-launch-automate-2027" aria-current={currentPath === "/events/build-launch-automate-2027" ? "page" : undefined}>Event</Link>
           <a className="nav-static-link" href="/shop.html" onClick={close}>Shop</a>
           <Link className="nav-mobile-extra" onClick={close} href="/support/" aria-current={currentPath === "/support" ? "page" : undefined}>Support</Link>
           <a className="nav-mobile-extra" href="/account.html" onClick={close}>Sign up / log in</a>
