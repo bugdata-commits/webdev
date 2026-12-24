@@ -54,5 +54,9 @@
   "/terms": {
     "title": "Website terms | Bugdata Investments",
     "description": "Review general information about Bugdata services, project scope, reference prices and third-party costs."
+  },
+  "/events/build-launch-automate-2027": {
+    "title": "Build. Launch. Automate. 2027 | Bugdata Investments",
+    "description": "Join Bugdata Investments in Bulawayo on 1 January 2027 for a practical, hands-on digital business masterclass covering websites, domains, AI content, chatbots, AI agents and automation."
   }
 }

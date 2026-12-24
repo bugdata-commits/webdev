@@ -1,6 +1,7 @@
 import { Route, Router, Switch } from "wouter";
 import { About, Contact, Digital, Growth, Legal, Operations, Pricing, Products, Resources, Solutions, Support, Work } from "@/pages/Sections";
 import Home from "@/pages/Home";
+import EventPage from "@/pages/EventPage";
 import NotFound from "@/pages/NotFound";
 import { Shell } from "@/components/Site";
 export { ButtonLink, Eyebrow, PillarCard, ProjectCard, Rail, pillars, projects } from "@/components/Site";
@@ -16,6 +17,7 @@ export default function App({ ssrPath }: AppProps = {}) {
     <Router base={routeBase} ssrPath={ssrPath}>
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/events/build-launch-automate-2027" component={() => <Wrap component={EventPage} />} />
         <Route path="/solutions" component={() => <Wrap component={Solutions} />} />
         <Route path="/solutions/operations" component={() => <Wrap component={Operations} />} />
         <Route path="/solutions/digital" component={() => <Wrap component={Digital} />} />

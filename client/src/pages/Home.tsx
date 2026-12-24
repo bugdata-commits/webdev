@@ -5,6 +5,7 @@ import { ButtonLink, Eyebrow, Mark, PillarCard, ProjectCard, Rail, Shell, pillar
 export default function Home() {
   return (
     <Shell>
+      <section className="event-ribbon" aria-label="Upcoming BugData event"><div className="event-ribbon-inner"><div><span className="event-ribbon-kicker">NEW YEAR · BULAWAYO</span><strong>Build. Launch. Automate.</strong><span>1 January 2027 · Practical digital business masterclass</span></div><Link to="/events/build-launch-automate-2027" className="event-ribbon-link">Explore the event <ArrowUpRight size={15}/></Link></div></section>
       <section className="hero">
         <div className="hero-copy">
           <Eyebrow>BUSINESS SYSTEMS · ZIMBABWE</Eyebrow>
