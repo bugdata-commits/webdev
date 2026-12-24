@@ -17,7 +17,7 @@ export default function App({ ssrPath }: AppProps = {}) {
     <Router base={routeBase} ssrPath={ssrPath}>
       <Switch>
         <Route path="/" component={Home} />
-        <Route path="/events/build-launch-automate-2027" component={() => <Wrap component={EventPage} />} />
+        <Route path="/events/build-launch-automate-2027" component={EventPage} />
         <Route path="/solutions" component={() => <Wrap component={Solutions} />} />
         <Route path="/solutions/operations" component={() => <Wrap component={Operations} />} />
         <Route path="/solutions/digital" component={() => <Wrap component={Digital} />} />

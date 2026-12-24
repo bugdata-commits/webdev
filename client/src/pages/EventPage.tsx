@@ -1,5 +1,5 @@
 import { ArrowUpRight, CalendarDays, Check, Crown, Globe, Laptop, MapPin, Palette, Server, Workflow, Bot } from "lucide-react";
-import { ButtonLink, Eyebrow, Shell } from "@/components/Site";
+import { Eyebrow, Shell } from "@/components/Site";
 const topics = [
 {icon:Globe,number:"01",title:"Build and publish a website",detail:"Plan a useful website, shape its pages and understand how to publish it online."},
 {icon:Server,number:"02",title:"Domains and hosting",detail:"Understand domain names, registrars, DNS, hosting and the basics of getting a site online."},
