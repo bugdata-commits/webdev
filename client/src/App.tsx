@@ -2,6 +2,8 @@ import { Route, Router, Switch } from "wouter";
 import { About, Contact, Digital, Growth, Legal, Operations, Pricing, Products, Resources, Solutions, Support, Work } from "@/pages/Sections";
 import Home from "@/pages/Home";
 import EventPage from "@/pages/EventPage";
+import BlogPage from "@/pages/BlogPage";
+import VIPToolsPage from "@/pages/VIPToolsPage";
 import NotFound from "@/pages/NotFound";
 import { Shell } from "@/components/Site";
 export { ButtonLink, Eyebrow, PillarCard, ProjectCard, Rail, pillars, projects } from "@/components/Site";
@@ -27,9 +29,10 @@ export default function App({ ssrPath }: AppProps = {}) {
         <Route path="/about" component={() => <Wrap component={About} />} />
         <Route path="/pricing" component={() => <Wrap component={Pricing} />} />
         <Route path="/resources" component={() => <Wrap component={Resources} />} />
-        <Route path="/blog" component={() => <Wrap component={Resources} />} />
+        <Route path="/blog" component={BlogPage} />
         <Route path="/contact" component={() => <Wrap component={Contact} />} />
         <Route path="/support" component={() => <Wrap component={Support} />} />
+        <Route path="/vip-tools" component={VIPToolsPage} />
         <Route path="/products" component={() => <Wrap component={Products} />} />
         <Route path="/privacy" component={() => <Wrap component={() => <Legal kind="privacy" />} />} />
         <Route path="/terms" component={() => <Wrap component={() => <Legal kind="terms" />} />} />
