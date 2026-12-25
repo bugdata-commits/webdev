@@ -1,6 +1,7 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
+import "./editorial.css";
 
 // GitHub Pages serves 404.html for extensionless SPA routes. That fallback
 // stores the requested URL and returns to `/`; restore it before Wouter starts.

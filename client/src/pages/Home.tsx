@@ -9,10 +9,10 @@ export default function Home() {
       <section className="hero">
         <div className="hero-copy">
           <Eyebrow>BUSINESS SYSTEMS · ZIMBABWE</Eyebrow>
-          <h1>Make your business<br/><em>work smarter.</em></h1>
-          <p className="hero-lead">Bugdata helps growing businesses simplify operations, automate repetitive work and build the digital systems they need to move forward.</p>
+          <h1>Less busywork.<br/><em>More business.</em></h1>
+          <p className="hero-lead">We help Zimbabwean businesses remove operational friction with practical websites, connected workflows and intelligent systems that give teams more time to do valuable work.</p>
           <div className="hero-actions">
-            <ButtonLink href="/contact" dark>Discuss your project</ButtonLink>
+            <ButtonLink href="/contact" dark>Find a better way to work</ButtonLink>
             <ButtonLink href="/work">Explore our work</ButtonLink>
           </div>
           <div className="hero-pills"><span><i/> Operations</span><span><i/> Digital foundations</span><span><i/> Business growth</span></div>
