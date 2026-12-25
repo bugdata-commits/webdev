@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Check, Workflow, Globe2, TrendingUp, MessageCircle, Search, ShoppingCart, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Workflow, Globe2, TrendingUp, MessageCircle, Search, Users } from "lucide-react";
 import { Link } from "wouter";
 import { ButtonLink, Shell, projects, Rail, ProjectCard } from "@/components/Site";
 
