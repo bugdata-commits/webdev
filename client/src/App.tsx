@@ -27,6 +27,7 @@ export default function App({ ssrPath }: AppProps = {}) {
         <Route path="/about" component={() => <Wrap component={About} />} />
         <Route path="/pricing" component={() => <Wrap component={Pricing} />} />
         <Route path="/resources" component={() => <Wrap component={Resources} />} />
+        <Route path="/blog" component={() => <Wrap component={Resources} />} />
         <Route path="/contact" component={() => <Wrap component={Contact} />} />
         <Route path="/support" component={() => <Wrap component={Support} />} />
         <Route path="/products" component={() => <Wrap component={Products} />} />
