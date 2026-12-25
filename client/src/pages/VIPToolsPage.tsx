@@ -3,7 +3,7 @@ import { ButtonLink, Eyebrow, Shell } from "@/components/Site";
 
 const affiliateUrl = "https://app.base44.com/register?ref=XAHV068VD3F5VC19&from_url=%2Fcreate-superagent";
 export default function VIPToolsPage() {
-  return <Shell><main className="vip-tools-page">
+  return <Shell><div className="vip-tools-page">
     <section className="page-intro container"><Eyebrow>VIP TOOLS & LEARNING</Eyebrow><h1>Useful tools.<br/><em>Better ways to build.</em></h1><p>A focused shelf of digital tools and learning material for people building websites, products and more organised businesses.</p></section>
     <section className="container vip-tools-feature"><div className="vip-tools-feature-copy"><span className="vip-tools-label">01 / APP BUILDING</span><h2>Turn a clear idea<br/>into a useful <em>prototype.</em></h2><p>Base44 is an external app-building platform you can explore when testing a product idea or a digital workflow. Review its current features and terms before using it for business-critical work.</p><a className="button button-dark" href={affiliateUrl} target="_blank" rel="sponsored noopener noreferrer">Explore Base44 <ArrowUpRight size={16}/></a><small>Affiliate link: Bugdata may earn a commission if you sign up through this link, at no additional cost to you.</small></div><div className="vip-tools-feature-art"><div className="vip-tools-art-card"><span>IDEA / WORKFLOW</span><Layers3 size={34}/><b>Make the process<br/>visible first.</b><i>PLAN → PROTOTYPE → REVIEW</i></div></div></section>
     <section className="container vip-tools-library"><div className="editorial-section-head"><div><Eyebrow>LEARNING LIBRARY</Eyebrow><h2>Start with what<br/><em>you need to learn.</em></h2></div><p>These existing resources are available to explore. New templates and tools will be added only when they are ready to use.</p></div>
@@ -15,5 +15,5 @@ export default function VIPToolsPage() {
     </section>
     <section className="container vip-access-panel"><div className="vip-access-mark"><Crown/><span>2027</span><b>VIP</b></div><div><Eyebrow>EVENT PARTICIPANT ACCESS</Eyebrow><h2>Keep learning<br/><em>after the event.</em></h2><p>Build. Launch. Automate. tickets include access to the 2027 VIP group for a full year, as described on the event page. The group is a learning and mentorship space; its participation arrangements are shared with ticket holders.</p><ButtonLink href="/events/build-launch-automate-2027">View event details</ButtonLink></div></section>
     <section className="container vip-tools-disclaimer"><strong>About access</strong><p>This page currently contains public learning resources and an external tool link. It is not a login-protected membership dashboard. We will label member-only resources clearly when that access system is available.</p></section>
-  </main></Shell>;
+  </div></Shell>;
 }
