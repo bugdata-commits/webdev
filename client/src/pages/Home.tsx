@@ -6,21 +6,28 @@ export default function Home() {
   return (
     <Shell>
       <section className="event-ribbon" aria-label="Upcoming BugData event"><div className="event-ribbon-inner"><div><span className="event-ribbon-kicker">NEW YEAR · BULAWAYO</span><strong>Build. Launch. Automate.</strong><span>1 January 2027 · Practical digital business masterclass</span></div><Link href="/events/build-launch-automate-2027" className="event-ribbon-link">Explore the event <ArrowUpRight size={15}/></Link></div></section>
-      <section className="hero">
+      <section className="hero hero-brand">
         <div className="hero-copy">
-          <Eyebrow>BUSINESS SYSTEMS · ZIMBABWE</Eyebrow>
-          <h1>Less busywork.<br/><em>More business.</em></h1>
-          <p className="hero-lead">We help Zimbabwean businesses remove operational friction with practical websites, connected workflows and intelligent systems that give teams more time to do valuable work.</p>
+          <Eyebrow>BUSINESS SYSTEMS · BUILT IN ZIMBABWE</Eyebrow>
+          <h1>Make your business<br/><em>run better.</em></h1>
+          <p className="hero-lead">We design practical websites, connect everyday workflows and automate repetitive work — so your team spends less time chasing tasks and more time serving customers.</p>
           <div className="hero-actions">
-            <ButtonLink href="/contact" dark>Find a better way to work</ButtonLink>
-            <ButtonLink href="/work">Explore our work</ButtonLink>
+            <ButtonLink href="/contact" dark>Find your next improvement</ButtonLink>
+            <ButtonLink href="/work">See what we’ve built</ButtonLink>
           </div>
-          <div className="hero-pills"><span><i/> Operations</span><span><i/> Digital foundations</span><span><i/> Business growth</span></div>
+          <div className="hero-pills"><span><i/> Operations automation</span><span><i/> Websites &amp; digital tools</span><span><i/> Growth systems</span></div>
         </div>
-        <div className="hero-image-wrap">
-          <img src={`${import.meta.env.BASE_URL}assets/images/bugdata-local-business-hero.webp`} alt="Zimbabwean small-business owners working together at a laptop" fetchPriority="high"/>
+        <div className="hero-visual">
+          <div className="hero-image-wrap">
+            <img src={`${import.meta.env.BASE_URL}assets/images/bugdata-local-business-hero.webp`} alt="Zimbabwean small-business owners working together at a laptop" fetchPriority="high"/>
+            <div className="hero-image-overlay"><span>BUILT AROUND REAL WORK</span><strong>People-first systems.<br/>Practical by design.</strong></div>
+          </div>
+          <div className="hero-floating-card">
+            <span className="hero-card-label"><Mark/> THE BUGDATA APPROACH</span>
+            <strong>Less admin. Clearer workflows.</strong>
+            <div className="hero-card-tags"><span>Sales</span><span>Operations</span><span>Customer care</span></div>
+          </div>
         </div>
-          <div className="hero-side-label">PRACTICAL TECHNOLOGY. HUMAN PARTNERSHIP.</div>
       </section>
       <section className="intro-section intro-scroll-section">
         <div className="container intro-grid"><img className="intro-heading-art" src={`${import.meta.env.BASE_URL}images/time-money-hourglass.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async"/><div className="intro-heading"><Eyebrow>A BETTER WAY TO WORK</Eyebrow><h2>Save time and money.<br/><em>Make work easier.</em></h2></div><div className="intro-text"><p>We build automated sales, admin and public-relations (PR) systems to capture enquiries, prompt follow-ups and reduce repetitive work. A chatbot can be one tool inside a wider system, designed to help your team save time and money.</p><Link className="text-link" href="/about">The way we work <ArrowUpRight size={15}/></Link></div></div>
