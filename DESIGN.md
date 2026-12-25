@@ -1,36 +1,44 @@
-# BugData editorial design system
+# Bugdata editorial design system
 
 ## Direction
-Premium editorial for a Zimbabwean business-improvement company: warm paper surfaces, forest-green anchors, expressive serif display typography, restrained sans-serif utility type, authentic local-business imagery, generous whitespace and purposeful asymmetry.
+A premium editorial identity for a practical business-improvement company serving Zimbabwean businesses. The interface should feel calm, confident, human and useful—not like a generic AI product dashboard.
 
-## Tokens
-- Paper: #f4f1e9; secondary paper: #ebe8de; white: #fff.
-- Ink: #202b25; muted text: #68746b.
-- Forest: #173d32; secondary forest: #245544; sage: #a8bda8; lime accent: #d1e69a.
-- Lines: #d8d8cb.
-- Display: DM Serif Display; interface/body: DM Sans.
-- Content width: 1280px; desktop page gutters 44px; mobile gutters 20px.
-- Controls: 2px radius, minimum 50px high, clear focus ring.
+## Design tokens
+- Paper: `#F5F2E9` — primary page background.
+- Ink: `#172C25` — primary text.
+- Forest: `#173C30` — navigation actions, dark sections and footer.
+- Forest secondary: `#244D3D` — supporting dark surfaces.
+- Sage: `#DCE5D8` — quiet section backgrounds.
+- Lime: `#D5E98B` — restrained accent and high-contrast action on dark backgrounds.
+- Muted text: `#65746B`.
+- Borders: `#D9DED3`.
+- Display serif: DM Serif Display, used for selected expressive phrases and editorial card headings.
+- Sans: Manrope with DM Sans fallback, used for navigation, body copy and strong display headlines.
 
-## Layout and components
-- Sticky translucent header; primary navigation: Solutions, Our work, Pricing, Resources, About. Keep Account and Shop controls accessible; Support remains in the mobile/secondary navigation. Event remains discoverable in the announcement ribbon and its dedicated route.
-- Hero: asymmetric copy/photo split, large editorial headline, short outcome-led copy, one primary enquiry CTA and one proof/portfolio CTA.
-- Content sections alternate warm paper, white and pale sage surfaces; use generous vertical rhythm and clear section introductions.
-- Service cards: three equal columns on desktop, one column on mobile, restrained hover lift.
-- Portfolio cards: real project imagery, short descriptions and clear external project links.
-- Resource preview: one clear destination to the resource hub.
-- Contact: compact enquiry path, legible labels, visible focus states.
-- Footer: forest background, grouped navigation, telephone and WhatsApp contact.
+## Layout
+- Desktop content width: approximately 1,280px, with 40px minimum outer gutters.
+- Mobile content gutters: 18px.
+- Use generous vertical section spacing and asymmetric editorial grids.
+- Keep the homepage hero in a two-column layout on desktop and stack copy before imagery on mobile.
+- Use restrained square corners rather than pill-shaped UI everywhere.
+- Keep primary navigation to Solutions, Our work, Pricing, Resources and About; account, cart and support remain secondary.
 
-## Responsive and accessibility
-- At 760px, stack hero and section grids; collapse navigation into an accessible menu and retain secondary links.
-- Respect prefers-reduced-motion, maintain keyboard focus visibility, use semantic heading hierarchy and descriptive image alt text.
-- Preserve existing React routes, legacy static shop/account paths and the GitHub Pages root deployment.
-- Avoid decorative animation that delays reading or interaction.
+## Components
+- Buttons: square-cornered, minimum 52px height, forest primary and outlined secondary.
+- Cards: paper/white surfaces, fine sage borders, restrained hover lift and shadow.
+- Eyebrows: compact uppercase labels with generous tracking.
+- Hero photography: authentic small-business environments, documentary feel, natural light, no fake UI or embedded text.
+- Dark editorial sections: forest backgrounds with warm-white copy and lime accents.
+- Forms: clear labels, generous input padding, visible focus states and mobile single-column layout.
 
-## Evidence and research
-- Existing BugData site and source: https://bugdata.co.zw/ and https://github.com/bugdata-commits/webdev
-- Current brand assets and live hero imagery retained from the repository.
-- 2026 editorial direction informed by human-centred design, expressive typography, authentic imagery and purposeful motion (Accent Design Group: https://accentdesign.co.uk/articles/the-intentional-website-trends/).
-- Performance and accessibility remain design requirements; Google Core Web Vitals guidance: https://developers.google.com/search/docs/appearance/core-web-vitals
-- Mobile-first content parity and responsive behaviour: https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing
+## Motion and accessibility
+- Keep hover motion subtle and short.
+- Respect `prefers-reduced-motion`.
+- Provide visible keyboard focus indicators.
+- Maintain readable text contrast and responsive layouts.
+
+## Image direction
+Prefer genuine Bugdata/client imagery. Use people, workspaces, products and real operating environments. Avoid robot imagery, synthetic dashboards, fake performance metrics, text baked into photography and watermarks.
+
+## Implementation notes
+The source of truth for global editorial styling is `client/src/editorial.css`, imported from `client/src/main.tsx`. Existing application routes, forms, shop, account, support, event and legacy static assets must remain functional.
