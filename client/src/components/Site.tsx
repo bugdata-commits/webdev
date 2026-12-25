@@ -40,26 +40,26 @@ export function Header() {
         <Link href="/" className="brand brand-logo-only clean-brand" aria-label="Bugdata Investments home"><img className="brand-logo" src="/images/bugdata-logo.png" width={54} height={58} alt="Bugdata Investments logo" /><span className="clean-brand-copy"><strong>bugdata</strong><small>INVESTMENTS</small></span></Link>
         <button ref={menuButtonRef} type="button" className="menu-button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
         <nav id="site-navigation" className={open ? "nav open" : "nav"} aria-label="Main navigation" onKeyDown={(event) => { if (event.key === "Escape" && open) { event.preventDefault(); close(); if (menuButtonRef.current?.getClientRects().length) menuButtonRef.current.focus(); } }}>
-          {<>
-            <Link onClick={close} href="/">Home</Link>
-            <Link onClick={close} href="/products">Build &amp; Shop</Link>
-            <Link onClick={close} href="/support">Client Portal</Link>
-            <Link onClick={close} href="/resources">VIP Tools</Link>
-            <Link onClick={close} href="/events/build-launch-automate-2027">Events &amp; Boardroom</Link>
-            <Link onClick={close} href="/work">Our Work</Link>
-            <Link onClick={close} href="/blog">Blog</Link>
-            <a className="button button-dark nav-cta" href="/contact" onClick={close}>Book a diagnosis <ArrowUpRight size={15}/></a>
-          </>}
-            <div className={`nav-group${solutionsOpen ? " submenu-open" : ""}`}><Link onClick={close} href="/solutions/" aria-current={currentPath === "/solutions" ? "page" : undefined}>Solutions <ChevronDown size={13}/></Link><button type="button" className="submenu-toggle" aria-label={solutionsOpen ? "Close solutions submenu" : "Open solutions submenu"} aria-expanded={solutionsOpen} aria-controls="solutions-menu" onClick={() => setSolutionsOpen((value) => !value)}><ChevronDown size={16}/></button><div id="solutions-menu" className="dropdown"><Link href="/solutions/" onClick={close}><b>All solutions</b><small>See the full range of practical support.</small></Link>{[["/solutions/operations","Operations systems"],["/solutions/digital","Digital foundations"],["/solutions/growth","Business growth"]].map(item=><Link key={item[0]} href={item[0]} onClick={close}><b>{item[1]}</b><small>Practical help for growing businesses.</small></Link>)}</div></div>
-            <Link onClick={close} href="/work" aria-current={currentPath.startsWith("/work") ? "page" : undefined}>Our work</Link>
-            <Link onClick={close} href="/pricing" aria-current={currentPath === "/pricing" ? "page" : undefined}>Pricing</Link>
-            <Link onClick={close} href="/resources" aria-current={currentPath === "/resources" ? "page" : undefined}>Resources</Link>
-            <Link onClick={close} href="/about" aria-current={currentPath === "/about" ? "page" : undefined}>About</Link>
-            <Link className="nav-mobile-extra" onClick={close} href="/support/" aria-current={currentPath === "/support" ? "page" : undefined}>Support</Link>
-            <a className="nav-mobile-extra" href="/account.html" onClick={close}>Sign up / log in</a>
-            <a className="nav-mobile-extra" href="/shop.html#shop-cart" onClick={close}>View cart{cartCount ? ` (${cartCount})` : ""}</a>
-            <a className="button button-dark nav-cta" href="/contact" onClick={close}>Talk to us <ArrowUpRight size={15}/></a>
-          </>}
+          <Link onClick={close} href="/">Home</Link>
+          <Link onClick={close} href="/products">Build &amp; Shop</Link>
+          <Link onClick={close} href="/support">Client Portal</Link>
+          <Link onClick={close} href="/resources">VIP Tools</Link>
+          <Link onClick={close} href="/events/build-launch-automate-2027">Events &amp; Boardroom</Link>
+          <Link onClick={close} href="/work">Our Work</Link>
+          <Link onClick={close} href="/blog">Blog</Link>
+          <div className={`nav-group${solutionsOpen ? " submenu-open" : ""}`}>
+            <Link onClick={close} href="/solutions/" aria-current={currentPath === "/solutions" ? "page" : undefined}>Solutions <ChevronDown size={13}/></Link>
+            <button type="button" className="submenu-toggle" aria-label={solutionsOpen ? "Close solutions submenu" : "Open solutions submenu"} aria-expanded={solutionsOpen} aria-controls="solutions-menu" onClick={() => setSolutionsOpen((value) => !value)}><ChevronDown size={16}/></button>
+            <div id="solutions-menu" className="dropdown">
+              <Link href="/solutions/" onClick={close}><b>All solutions</b><small>See the full range of practical support.</small></Link>
+              {[["/solutions/operations","Operations systems"],["/solutions/digital","Digital foundations"],["/solutions/growth","Business growth"]].map(item => <Link key={item[0]} href={item[0]} onClick={close}><b>{item[1]}</b><small>Practical help for growing businesses.</small></Link>)}
+            </div>
+          </div>
+          <Link onClick={close} href="/pricing">Pricing</Link>
+          <Link onClick={close} href="/about">About</Link>
+          <a className="nav-mobile-extra" href="/account.html" onClick={close}>Sign up / log in</a>
+          <a className="nav-mobile-extra" href="/shop.html#shop-cart" onClick={close}>View cart{cartCount ? ` (${cartCount})` : ""}</a>
+          <a className="button button-dark nav-cta" href="/contact" onClick={close}>Book a diagnosis <ArrowUpRight size={15}/></a>
         </nav>
         {currentPath !== "/" && <div className="header-actions" aria-label="Account and cart">
           <a className="header-action" href="/account.html" aria-label="Sign up or log in" title="Sign up or log in"><UserRound size={18}/><span>Account</span></a>
