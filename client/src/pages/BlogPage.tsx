@@ -48,7 +48,7 @@ const articles = [
 ];
 
 export default function BlogPage() {
-  return <Shell><main className="editorial-blog">
+  return <Shell><div className="editorial-blog">
     <section className="page-intro container"><Eyebrow>BUGDATA JOURNAL · PRACTICAL NOTES</Eyebrow><h1>Better systems start<br/><em>with better questions.</em></h1><p>Ideas for business owners who want fewer dropped enquiries, less repetitive admin and digital tools that solve real problems.</p></section>
     <section className="container editorial-blog-feature">
       <div><span className="editorial-blog-kicker">THE BUGDATA POINT OF VIEW</span><h2>Technology is useful<br/>when the work gets <em>easier.</em></h2><p>We write about the practical decisions behind websites, customer journeys and business operations. No magic promises. Just clear ways to find friction and improve the next step.</p><Link className="text-link" href="/solutions/operations">Explore operations systems <ArrowUpRight size={15}/></Link></div>
@@ -61,5 +61,5 @@ export default function BlogPage() {
       </article>)}
     </section>
     <section className="container editorial-blog-cta"><div><Eyebrow>HAVE A BOTTLENECK TO SOLVE?</Eyebrow><h2>Let's make the next step<br/><em>clear and practical.</em></h2><p>Tell us where enquiries, admin or customer handovers are getting stuck.</p></div><ButtonLink href="/contact" dark>Talk to Bugdata <MessageCircle size={16}/></ButtonLink></section>
-  </main></Shell>;
+  </div></Shell>;
 }
