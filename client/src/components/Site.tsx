@@ -40,13 +40,16 @@ export function Header() {
         <Link href="/" className="brand brand-logo-only clean-brand" aria-label="Bugdata Investments home"><img className="brand-logo" src="/images/bugdata-logo.png" width={54} height={58} alt="Bugdata Investments logo" /><span className="clean-brand-copy"><strong>bugdata</strong><small>INVESTMENTS</small></span></Link>
         <button ref={menuButtonRef} type="button" className="menu-button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
         <nav id="site-navigation" className={open ? "nav open" : "nav"} aria-label="Main navigation" onKeyDown={(event) => { if (event.key === "Escape" && open) { event.preventDefault(); close(); if (menuButtonRef.current?.getClientRects().length) menuButtonRef.current.focus(); } }}>
-          {currentPath === "/" ? <>
-            <Link onClick={close} href="/solutions/">Solutions</Link>
-            <Link onClick={close} href="/work">Our work</Link>
-            <a href="/#how-it-works" onClick={close}>How it works</a>
-            <a href="/#faq" onClick={close}>FAQ</a>
-            <a className="button button-dark nav-cta" href="/contact" onClick={close}>Talk to us <ArrowUpRight size={15}/></a>
-          </> : <>
+          {<>
+            <Link onClick={close} href="/">Home</Link>
+            <Link onClick={close} href="/products">Build &amp; Shop</Link>
+            <Link onClick={close} href="/support">Client Portal</Link>
+            <Link onClick={close} href="/resources">VIP Tools</Link>
+            <Link onClick={close} href="/events/build-launch-automate-2027">Events &amp; Boardroom</Link>
+            <Link onClick={close} href="/work">Our Work</Link>
+            <Link onClick={close} href="/blog">Blog</Link>
+            <a className="button button-dark nav-cta" href="/contact" onClick={close}>Book a diagnosis <ArrowUpRight size={15}/></a>
+          </>}
             <div className={`nav-group${solutionsOpen ? " submenu-open" : ""}`}><Link onClick={close} href="/solutions/" aria-current={currentPath === "/solutions" ? "page" : undefined}>Solutions <ChevronDown size={13}/></Link><button type="button" className="submenu-toggle" aria-label={solutionsOpen ? "Close solutions submenu" : "Open solutions submenu"} aria-expanded={solutionsOpen} aria-controls="solutions-menu" onClick={() => setSolutionsOpen((value) => !value)}><ChevronDown size={16}/></button><div id="solutions-menu" className="dropdown"><Link href="/solutions/" onClick={close}><b>All solutions</b><small>See the full range of practical support.</small></Link>{[["/solutions/operations","Operations systems"],["/solutions/digital","Digital foundations"],["/solutions/growth","Business growth"]].map(item=><Link key={item[0]} href={item[0]} onClick={close}><b>{item[1]}</b><small>Practical help for growing businesses.</small></Link>)}</div></div>
             <Link onClick={close} href="/work" aria-current={currentPath.startsWith("/work") ? "page" : undefined}>Our work</Link>
             <Link onClick={close} href="/pricing" aria-current={currentPath === "/pricing" ? "page" : undefined}>Pricing</Link>
@@ -84,7 +87,7 @@ export function Footer() {
 export function Shell({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   usePageMeta(location);
-  return <><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main">{children}</main><Footer/></>;
+  return <><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main">{children}</main><a className="whatsapp-float" href="https://wa.me/263717051860" target="_blank" rel="noreferrer" aria-label="Chat with Bugdata on WhatsApp"><span>WhatsApp</span><ArrowUpRight size={16}/></a><Footer/></>;
 }
 
 export function Eyebrow({ children }: { children: React.ReactNode }) { return <span className="eyebrow"><i/> {children}</span>; }
