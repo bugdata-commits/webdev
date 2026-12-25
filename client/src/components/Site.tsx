@@ -43,7 +43,7 @@ export function Header() {
           <Link onClick={close} href="/">Home</Link>
           <Link onClick={close} href="/products">Build &amp; Shop</Link>
           <Link onClick={close} href="/support">Client Portal</Link>
-          <Link onClick={close} href="/resources">VIP Tools</Link>
+          <Link onClick={close} href="/vip-tools">VIP Tools</Link>
           <Link onClick={close} href="/events/build-launch-automate-2027">Events &amp; Boardroom</Link>
           <Link onClick={close} href="/work">Our Work</Link>
           <Link onClick={close} href="/blog">Blog</Link>
