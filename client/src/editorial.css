@@ -485,3 +485,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  .vn-cta-orbit{display:none}
 }
 @media(prefers-reduced-motion:reduce){.vn-faq-list summary span,.vn-service-card{transition:none}}
+
+
+/* Bugdata brand correction: purple is the primary accent, sampled from the logo.
+   The logo's mint outline remains a restrained secondary detail only. */
+.clean-header .clean-brand-copy{color:#302044}
+.clean-brand-copy small{color:#887A98}
+.clean-header .menu-button{color:#7442B5}
+.vn-eyebrow i{background:#8B5ACB;box-shadow:0 0 0 4px rgba(139,90,203,.14)}
+.vn-hero-top h1 em,.vn-section-head h2 em,.vn-faq-layout h2 em,.vn-cta-card h2 em{color:#8050B8}
+.vn-hero-note svg{color:#8050B8}
+.vn-steps-heading span,.vn-step-number{color:#8050B8}
+.vn-trust-strip i{background:#9A75CA}
+.clean-v2 .button-dark{background:#68409A;box-shadow:0 8px 20px rgba(104,64,154,.18)}
+.clean-v2 .button-dark:hover{background:#45265F}
+.vn-text-link,.vn-card-link{color:#68409A}
+.vn-service-icon,.vn-why-icon{background:#F1EAF8;color:#68409A}
+.vn-service-label{color:#8050B8}
+.vn-service-card li svg{color:#8050B8}
+.vn-faq-list summary span{background:#F1EAF8;color:#68409A}
+.vn-cta-card{background:radial-gradient(circle at 80% 10%,rgba(190,160,226,.18),transparent 34%),linear-gradient(125deg,#302044,#68409A)}
+.vn-cta-card .vn-eyebrow{color:#D8C4F0}
+.vn-cta-card h2 em{color:#D8C4F0}
+.vn-cta-card p{color:#E9E0F2}
+.clean-header .nav{color:#5E526A}
+.vn-service-card:hover{border-color:#D8C8E8;box-shadow:0 16px 36px rgba(66,39,91,.08)}
+.vn-step-number{color:#8050B8}
+.vn-why-grid article{background:#FBF9FD;border-color:#EEE8F4}
+.vn-cta-orbit{border-color:rgba(225,207,245,.24);color:rgba(225,207,245,.2)}
+.vn-cta-orbit i{border-color:rgba(225,207,245,.16)}
+@media(max-width:680px){.clean-header .menu-button{color:#68409A}}
