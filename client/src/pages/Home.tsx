@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Check, Workflow, Globe2, TrendingUp, MessageCircle, Search, Users, Clock3, Repeat2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Workflow, Globe2, TrendingUp, MessageCircle, Search, Users, Clock3, Repeat2, Coins, ShieldCheck, Handshake } from "lucide-react";
 import { Link } from "wouter";
 import { ButtonLink, Shell, projects, Rail, ProjectCard } from "@/components/Site";
 
@@ -21,28 +21,36 @@ const faqs = [
 ];
 export default function Home() {
   return <Shell><div className="clean-home clean-v2 blueprint-home">
-    <section className="vn-hero-wrap">
-      <article className="vn-hero-card blueprint-hero">
-        <div className="vn-hero-top">
-          <span className="vn-eyebrow"><i/> BUSINESS SYSTEMS · BUILT IN ZIMBABWE</span>
-          <h1>Your business should not depend on you <em>remembering everything.</em></h1>
-          <p>We build websites and automated systems that capture enquiries, follow up and cut repetitive admin, so you can get back to running the business.</p>
-          <div className="vn-hero-actions">
-            <ButtonLink href="/contact" dark>Book a business diagnosis</ButtonLink>
-            <Link className="vn-text-link" href="/work">See what we’ve built <ArrowUpRight size={16}/></Link>
+    <section className="bd-editorial-hero">
+      <div className="bd-hero-main">
+        <div className="bd-hero-copy">
+          <span className="bd-hero-eyebrow"><i/> BUSINESS EFFICIENCY <b>·</b> BUILT IN ZIMBABWE</span>
+          <h1>Save Time.<br/>Cut Costs.<br/><em>Eliminate Waste.</em></h1>
+          <p className="bd-hero-lead">Stop losing time to inefficient processes. We help you streamline operations, automate routine tasks and make your business easier to run.</p>
+          <div className="bd-hero-benefits">
+            <div><Clock3/><strong>Save<br/>Time</strong></div>
+            <div><Coins/><strong>Reduce<br/>Rework</strong></div>
+            <div><TrendingUp/><strong>Grow with<br/>Clarity</strong></div>
           </div>
-          <span className="vn-hero-note"><Check size={14}/> Clear plan and price before we build</span>
+          <div className="bd-hero-actions">
+            <ButtonLink href="/contact" dark>Book a Business Diagnosis</ButtonLink>
+            <Link className="bd-hero-secondary" href="/work-about">Explore Our Work <ArrowUpRight size={17}/></Link>
+          </div>
+          <span className="bd-hero-note"><Check size={14}/> Clear plan and price before we build</span>
         </div>
-        <div className="blueprint-visual" aria-label="A simple enquiry-to-sale workflow">
-          <div className="blueprint-visual-head"><span>FROM FIRST MESSAGE TO FOLLOW-UP</span><span>ONE CONNECTED FLOW</span></div>
-          <div className="blueprint-flow"><div><MessageCircle/><b>Enquiry</b><small>Customer reaches out</small></div><i/><div><Workflow/><b>System</b><small>Details are organised</small></div><i/><div><Check/><b>Follow-up</b><small>Next step is prompted</small></div></div>
+        <div className="bd-hero-image">
+          <img src="/images/bugdata-small-business.jpg" alt="Small business owners working together in their business" fetchPriority="high"/>
+          <div className="bd-image-caption"><span>BETTER SYSTEMS. MORE ROOM TO GROW.</span><strong>Make the work<br/>work better.</strong></div>
+          <div className="bd-image-stamp"><ShieldCheck/><span>Practical<br/>business systems</span></div>
         </div>
-        <div className="vn-hero-bottom" id="how-it-works">
-          <div className="vn-steps-heading"><span>THE BUGDATA APPROACH</span><strong>A clear way forward.</strong></div>
-          <div className="vn-steps-grid">{steps.map(([number,title,desc])=><div className="vn-step" key={number}><span className="vn-step-number">{number}</span><strong>{title}</strong><small>{desc}</small></div>)}</div>
-        </div>
-      </article>
-      <div className="vn-trust-strip"><span>WEBSITE DESIGN</span><i/><span>BUSINESS AUTOMATION</span><i/><span>CONNECTED WORKFLOWS</span><i/><span>SEO &amp; DIGITAL GROWTH</span></div>
+      </div>
+      <div className="bd-hero-trust">
+        <div><ShieldCheck/><span><strong>Smart Business Solutions</strong><small>Designed around real needs</small></span></div>
+        <i/>
+        <div><Handshake/><span><strong>Local Support</strong><small>Built in Zimbabwe</small></span></div>
+        <i/>
+        <div><TrendingUp/><span><strong>More Efficient Operations</strong><small>One bottleneck at a time</small></span></div>
+      </div>
     </section>
 
     <section className="vn-problem-section"><div className="vn-container">
