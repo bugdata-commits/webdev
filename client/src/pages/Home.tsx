@@ -26,20 +26,20 @@ export default function Home() {
         <div className="bd-hero-copy">
           <span className="bd-hero-eyebrow"><i/> BUSINESS EFFICIENCY <b>·</b> BUILT IN ZIMBABWE</span>
           <h1>Save Time.<br/>Cut Costs.<br/><em>Eliminate Waste.</em></h1>
-          <p className="bd-hero-lead">Stop losing time to inefficient processes. We help you streamline operations, automate routine tasks and make your business easier to run.</p>
+          <p className="bd-hero-lead">Stop losing money to inefficiency. Let us help you streamline operations, automate routine tasks and turn your business into a well-oiled machine.</p>
           <div className="bd-hero-benefits">
             <div><Clock3/><strong>Save<br/>Time</strong></div>
-            <div><Coins/><strong>Reduce<br/>Rework</strong></div>
-            <div><TrendingUp/><strong>Grow with<br/>Clarity</strong></div>
+            <div><Coins/><strong>Reduce<br/>Costs</strong></div>
+            <div><TrendingUp/><strong>Grow<br/>Faster</strong></div>
           </div>
           <div className="bd-hero-actions">
             <ButtonLink href="/contact" dark>Book a Business Diagnosis</ButtonLink>
             <Link className="bd-hero-secondary" href="/work-about">Explore Our Work <ArrowUpRight size={17}/></Link>
           </div>
-          <span className="bd-hero-note"><Check size={14}/> Clear plan and price before we build</span>
+          
         </div>
         <div className="bd-hero-image">
-          <img src="/images/bugdata-small-business.jpg" alt="Small business owners working together in their business" fetchPriority="high"/>
+          <img src="/images/bugdata-small-business.jpg" alt="A Zimbabwean small business owner working with a colleague" fetchPriority="high"/>
           <div className="bd-image-caption"><span>BETTER SYSTEMS. MORE ROOM TO GROW.</span><strong>Make the work<br/>work better.</strong></div>
           <div className="bd-image-stamp"><ShieldCheck/><span>Practical<br/>business systems</span></div>
         </div>
