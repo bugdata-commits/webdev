@@ -55,3 +55,223 @@
 }
 @media(max-width:370px){.bd-hero-main{min-height:760px}.bd-hero-copy{padding-inline:17px}.bd-hero-copy h1{font-size:39px}.bd-hero-trust{padding-inline:6px;gap:5px}.bd-hero-trust>div{gap:4px}.bd-hero-trust>div>svg{width:18px;height:18px}.bd-hero-trust strong{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.bd-hero-actions .button{transition:none}.bd-hero-actions .button:hover{transform:none}}
+
+
+/* FINAL MOBILE HERO — deliberately mirrors the supplied phone reference.
+   Desktop keeps its landscape hero; phones use the full portrait photograph. */
+.bd-hero-image picture{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+}
+.bd-hero-image picture>img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:70% center;
+}
+@media(max-width:760px){
+  .header.clean-header{
+    background:#f8f4ed!important;
+    border-bottom:1px solid rgba(18,63,64,.13)!important;
+  }
+  .bd-editorial-hero{
+    padding:0 0 12px!important;
+    background:#f8f4ed!important;
+  }
+  .bd-hero-main{
+    display:block!important;
+    width:100%!important;
+    min-height:0!important;
+    height:auto!important;
+    padding:0!important;
+    overflow:hidden!important;
+    background:#f8f4ed!important;
+  }
+  .bd-hero-main:before{
+    content:"";
+    position:absolute;
+    z-index:1;
+    inset:0;
+    pointer-events:none;
+    background:linear-gradient(90deg,
+      rgba(248,244,237,.99) 0%,
+      rgba(248,244,237,.97) 34%,
+      rgba(248,244,237,.87) 48%,
+      rgba(248,244,237,.56) 62%,
+      rgba(248,244,237,.12) 83%,
+      rgba(248,244,237,.02) 100%)!important;
+  }
+  .bd-hero-image{
+    position:absolute!important;
+    z-index:0!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:100%!important;
+    margin:0!important;
+    border-radius:0!important;
+    overflow:hidden!important;
+    background:#f8f4ed!important;
+  }
+  .bd-hero-image:before{display:none!important}
+  .bd-hero-image picture>img{
+    object-fit:cover!important;
+    object-position:68% center!important;
+  }
+  .bd-hero-copy{
+    position:relative!important;
+    z-index:2!important;
+    width:100%!important;
+    max-width:650px!important;
+    padding:30px 20px 30px!important;
+    margin:0!important;
+  }
+  .bd-hero-eyebrow{
+    gap:8px!important;
+    margin:0 0 18px!important;
+    font-size:9px!important;
+    line-height:1.4!important;
+    letter-spacing:.09em!important;
+  }
+  .bd-hero-copy h1{
+    max-width:10.5ch!important;
+    margin:0 0 17px!important;
+    font-size:clamp(37px,10.4vw,47px)!important;
+    line-height:.97!important;
+    letter-spacing:-.075em!important;
+    font-weight:850!important;
+  }
+  .bd-hero-copy h1 em{
+    padding:.025em .11em .075em!important;
+    border-radius:7px!important;
+  }
+  .bd-hero-lead{
+    max-width:31ch!important;
+    margin:0 0 18px!important;
+    font-size:15px!important;
+    line-height:1.45!important;
+    color:#244b49!important;
+  }
+  .bd-hero-benefits{
+    display:flex!important;
+    width:min(100%,330px)!important;
+    max-width:330px!important;
+    margin:20px 0 23px!important;
+  }
+  .bd-hero-benefits>div{
+    flex:1 1 0!important;
+    min-width:0!important;
+    padding:0 10px!important;
+    gap:6px!important;
+    border-right:1px solid rgba(18,63,64,.38)!important;
+  }
+  .bd-hero-benefits>div:first-child{padding-left:0!important}
+  .bd-hero-benefits>div:last-child{border-right:0!important}
+  .bd-hero-benefits svg{
+    width:27px!important;
+    height:27px!important;
+    color:#123f40!important;
+  }
+  .bd-hero-benefits strong{
+    font-size:12px!important;
+    line-height:1.16!important;
+    color:#123f40!important;
+  }
+  .bd-hero-actions{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    gap:13px!important;
+  }
+  .bd-hero-actions .button{
+    display:inline-flex!important;
+    width:min(100%,320px)!important;
+    min-height:54px!important;
+    justify-content:center!important;
+    padding:0 18px!important;
+    border:0!important;
+    border-radius:999px!important;
+    background:#63f2d7!important;
+    color:#073d39!important;
+    font-size:14px!important;
+    font-weight:850!important;
+  }
+  .bd-hero-secondary{
+    margin-left:7px!important;
+    font-size:14px!important;
+    color:#073f3a!important;
+  }
+  .bd-hero-trust{
+    position:relative!important;
+    z-index:3!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr) 1px minmax(0,1fr)!important;
+    align-items:center!important;
+    gap:6px!important;
+    width:calc(100% - 24px)!important;
+    margin:0 auto!important;
+    padding:14px 8px!important;
+    border-radius:16px!important;
+    background:#073f3a!important;
+    color:#fff!important;
+    box-shadow:none!important;
+  }
+  .bd-hero-trust>div{
+    display:flex!important;
+    flex-direction:row!important;
+    justify-content:center!important;
+    align-items:center!important;
+    gap:5px!important;
+    min-width:0!important;
+  }
+  .bd-hero-trust>div>svg{
+    width:19px!important;
+    height:19px!important;
+    flex:0 0 auto!important;
+    color:#fff!important;
+  }
+  .bd-hero-trust span{display:block!important;min-width:0!important}
+  .bd-hero-trust strong{
+    display:block!important;
+    font-size:8.5px!important;
+    line-height:1.22!important;
+    color:#fff!important;
+  }
+  .bd-hero-trust small{display:none!important}
+  .bd-hero-trust>i{
+    display:block!important;
+    width:1px!important;
+    height:36px!important;
+    background:rgba(255,255,255,.5)!important;
+  }
+  .bd-editorial-hero:after{
+    content:"";
+    display:block;
+    height:112px!important;
+    margin-top:0!important;
+    background:
+      linear-gradient(180deg,rgba(99,242,215,.93) 0 8%,rgba(99,242,215,0) 8% 100%),
+      url("/assets/images/harare-architecture-stan-mpakati.webp") center 52%/cover no-repeat!important;
+    clip-path:ellipse(88% 77% at 61% 100%)!important;
+    opacity:1!important;
+  }
+}
+@media(max-width:370px){
+  .bd-hero-copy{padding-left:17px!important;padding-right:17px!important}
+  .bd-hero-copy h1{font-size:37px!important}
+  .bd-hero-lead{font-size:14px!important}
+  .bd-hero-trust{gap:4px!important;padding-inline:6px!important}
+  .bd-hero-trust>div{gap:4px!important}
+  .bd-hero-trust>div>svg{width:17px!important;height:17px!important}
+  .bd-hero-trust strong{font-size:7.5px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .bd-hero-actions .button{transition:none!important}
+  .bd-hero-actions .button:hover{transform:none!important}
+}

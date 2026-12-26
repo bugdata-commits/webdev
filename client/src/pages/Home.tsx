@@ -39,7 +39,10 @@ export default function Home() {
           
         </div>
         <div className="bd-hero-image">
-          <img src="/images/bugdata-hero-generated.webp" alt="A Zimbabwean small business owner working at a laptop with a colleague in a local shop" fetchPriority="high"/>
+          <picture>
+            <source media="(max-width: 760px)" srcSet="/images/bugdata-mobile-hero.webp"/>
+            <img src="/images/bugdata-hero-generated.webp" alt="A Zimbabwean small business owner working at a laptop with a colleague in a local shop" fetchPriority="high"/>
+          </picture>
           <div className="bd-image-caption"><span>BETTER SYSTEMS. MORE ROOM TO GROW.</span><strong>Make the work<br/>work better.</strong></div>
           <div className="bd-image-stamp"><ShieldCheck/><span>Practical<br/>business systems</span></div>
         </div>
