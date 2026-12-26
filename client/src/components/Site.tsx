@@ -84,10 +84,37 @@ export function Footer() {
   );
 }
 
+function BrandLoader() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    let alreadySeen = false;
+    try {
+      alreadySeen = window.sessionStorage.getItem("bugdata-brand-intro-seen") === "1";
+    } catch { /* Storage may be unavailable; show the short intro anyway. */ }
+    if (alreadySeen) return;
+    setVisible(true);
+    try { window.sessionStorage.setItem("bugdata-brand-intro-seen", "1"); } catch { /* Ignore storage restrictions. */ }
+    const timer = window.setTimeout(() => setVisible(false), 1180);
+    return () => window.clearTimeout(timer);
+  }, []);
+  if (!visible) return null;
+  return <div className="brand-loader" role="status" aria-label="Loading Bugdata Investments">
+    <div className="brand-loader-mark">
+      <svg className="brand-loader-trace" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M60 5 109 33.5 109 86.5 60 115 11 86.5 11 33.5Z"/>
+      </svg>
+      <span className="brand-loader-orbit" aria-hidden="true"/>
+      <img src="/images/bugdata-logo.png" alt="" />
+    </div>
+    <span className="brand-loader-word">BUGDATA <i>INVESTMENTS</i></span>
+    <span className="brand-loader-caption">Making business work better</span>
+  </div>;
+}
+
 export function Shell({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   usePageMeta(location);
-  return <><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main">{children}</main><a className="whatsapp-float" href="https://wa.me/263717051860" target="_blank" rel="noreferrer" aria-label="Chat with Bugdata on WhatsApp"><span>WhatsApp</span><ArrowUpRight size={16}/></a><Footer/></>;
+  return <><BrandLoader/><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main">{children}</main><a className="whatsapp-float" href="https://wa.me/263717051860" target="_blank" rel="noreferrer" aria-label="Chat with Bugdata on WhatsApp"><span>WhatsApp</span><ArrowUpRight size={16}/></a><Footer/></>;
 }
 
 export function Eyebrow({ children }: { children: React.ReactNode }) { return <span className="eyebrow"><i/> {children}</span>; }
