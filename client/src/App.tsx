@@ -24,15 +24,17 @@ export default function App({ ssrPath }: AppProps = {}) {
         <Route path="/solutions/operations" component={() => <Wrap component={Operations} />} />
         <Route path="/solutions/digital" component={() => <Wrap component={Digital} />} />
         <Route path="/solutions/growth" component={() => <Wrap component={Growth} />} />
+        <Route path="/work-about" component={() => <Wrap component={Work} />} />
         <Route path="/work" component={() => <Wrap component={Work} />} />
         <Route path="/work/:slug" component={() => <Wrap component={Work} />} />
         <Route path="/about" component={() => <Wrap component={About} />} />
         <Route path="/pricing" component={() => <Wrap component={Pricing} />} />
         <Route path="/resources" component={() => <Wrap component={Resources} />} />
+        <Route path="/blog-vip" component={BlogPage} />
         <Route path="/blog" component={BlogPage} />
         <Route path="/contact" component={() => <Wrap component={Contact} />} />
         <Route path="/support" component={() => <Wrap component={Support} />} />
-        <Route path="/vip-tools" component={VIPToolsPage} />
+        <Route path="/vip-tools" component={BlogPage} />
         <Route path="/products" component={() => <Wrap component={Products} />} />
         <Route path="/privacy" component={() => <Wrap component={() => <Legal kind="privacy" />} />} />
         <Route path="/terms" component={() => <Wrap component={() => <Legal kind="terms" />} />} />
