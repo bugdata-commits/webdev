@@ -3,7 +3,6 @@ import { About, Contact, Digital, Growth, Legal, Operations, Pricing, Products, 
 import Home from "@/pages/Home";
 import EventPage from "@/pages/EventPage";
 import BlogPage from "@/pages/BlogPage";
-import VIPToolsPage from "@/pages/VIPToolsPage";
 import NotFound from "@/pages/NotFound";
 import { Shell } from "@/components/Site";
 export { ButtonLink, Eyebrow, PillarCard, ProjectCard, Rail, pillars, projects } from "@/components/Site";
