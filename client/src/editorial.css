@@ -909,3 +909,45 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .vn-problem-grid article{transition:none}
   .vn-problem-grid article:hover{transform:none}
 }
+
+/* Full-bleed photographic hero treatment — photo sits behind the message. */
+.bd-hero-main{position:relative;isolation:isolate;display:block;min-height:700px;overflow:hidden}
+.bd-hero-main:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(90deg,#F7F7F1 0%,rgba(247,247,241,.99) 31%,rgba(247,247,241,.91) 45%,rgba(247,247,241,.42) 63%,rgba(247,247,241,.04) 82%),linear-gradient(0deg,rgba(9,48,46,.18),transparent 32%)}
+.bd-hero-copy{position:relative;z-index:2;width:min(66%,790px);padding:72px clamp(28px,5.2vw,76px) 66px max(28px,calc((100vw - 1220px)/2))}
+.bd-hero-image{position:absolute;z-index:0;inset:0;min-height:0;height:100%;margin:0;border-radius:0;background:#dcebe5}
+.bd-hero-image:before{display:none}
+.bd-hero-image>img{object-position:70% center}
+.bd-image-caption,.bd-image-stamp{display:none}
+@media(max-width:1000px){
+ .bd-hero-main{min-height:650px}
+ .bd-hero-copy{width:68%;padding:62px 28px 56px}
+}
+@media(max-width:760px){
+ .bd-editorial-hero{padding-bottom:22px}
+ .bd-hero-main{display:block;min-height:0;height:auto;min-height:1040px}
+ .bd-hero-main:before{background:linear-gradient(90deg,rgba(247,247,241,.99) 0%,rgba(247,247,241,.96) 38%,rgba(247,247,241,.78) 57%,rgba(247,247,241,.16) 83%,rgba(247,247,241,.02) 100%),linear-gradient(180deg,rgba(247,247,241,.12) 0%,transparent 38%,rgba(9,48,46,.12) 100%)}
+ .bd-hero-copy{width:100%;padding:43px 22px 470px}
+ .bd-hero-eyebrow{font-size:9px;letter-spacing:.11em;margin-bottom:20px}
+ .bd-hero-copy h1{font-size:clamp(46px,11.6vw,70px);line-height:.98;margin-bottom:18px;max-width:10ch}
+ .bd-hero-lead{font-size:15px;line-height:1.5;max-width:32ch;margin-bottom:18px}
+ .bd-hero-benefits{max-width:390px;margin:20px 0 23px}
+ .bd-hero-benefits>div{padding:0 12px}
+ .bd-hero-benefits svg{width:27px;height:27px}
+ .bd-hero-benefits strong{font-size:12px}
+ .bd-hero-actions{gap:13px}
+ .bd-hero-actions .button{width:auto;min-height:54px;padding-inline:20px;font-size:13px}
+ .bd-hero-secondary{font-size:13px}
+ .bd-hero-note{font-size:11px}
+ .bd-hero-image{height:100%;min-height:1040px;margin:0;border-radius:0}
+ .bd-hero-image>img{object-position:69% center}
+ .bd-hero-trust{width:calc(100% - 28px);margin-top:18px;border-radius:17px;padding:17px 15px;grid-template-columns:1fr;gap:13px}
+}
+@media(max-width:390px){
+ .bd-hero-main{min-height:1000px}
+ .bd-hero-copy{padding-inline:18px;padding-bottom:445px}
+ .bd-hero-copy h1{font-size:46px}
+ .bd-hero-image{min-height:1000px}
+}
+@media(prefers-reduced-motion:reduce){
+ .bd-hero-image>img{transition:none}
+}
