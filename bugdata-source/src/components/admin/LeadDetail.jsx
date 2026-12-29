@@ -40,8 +40,8 @@ export default function LeadDetail({ lead, onChanged, onDeleted }) {
     }
   }
 
-  const created = lead.created_date
-    ? new Date(lead.created_date).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })
+  const created = lead.created_at
+    ? new Date(lead.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })
     : "";
 
   const rows = [
