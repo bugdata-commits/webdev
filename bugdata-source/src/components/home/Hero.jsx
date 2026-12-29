@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Image } from "@/components/ui/image";
-import { HERO_IMAGE, HERO_MOBILE_IMAGE, STATS } from "@/lib/site";
+import { HERO_IMAGE, HERO_MOBILE_IMAGE } from "@/lib/site";
 
 const PROOF = ["Fixed scope, agreed price", "One bottleneck at a time", "Built in Zimbabwe, delivered worldwide"];
 
@@ -121,17 +121,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <dl className="mt-9 grid grid-cols-2 border-t border-[hsl(var(--paper))]/15 sm:mt-12 sm:grid-cols-4">
-          {STATS.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex items-baseline justify-center gap-2 border-b border-[hsl(var(--paper))]/10 py-4 text-center sm:gap-3 sm:border-b-0 sm:border-r sm:py-5 sm:last:border-r-0 sm:px-5 sm:first:pl-0 lg:justify-start lg:text-left"
-            >
-              <dt className="bd-display text-2xl text-[hsl(var(--mint))]">{stat.value}</dt>
-              <dd className="bd-mono text-[8px] leading-relaxed text-[hsl(var(--paper))]/55 sm:text-[9px]">{stat.label}</dd>
-            </div>
-          ))}
-        </dl>
+   </dl>
       </div>
     </section>
   );
