@@ -1,0 +1,1 @@
+import{C as e}from"./index-CLLDmnp-.js";var t=e;export{t as errorComponent};
