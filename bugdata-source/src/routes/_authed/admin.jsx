@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, RefreshCw, Search } from "lucide-react";
-import { listLeads } from "@/lib/leads";
+import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import LeadDetail from "@/components/admin/LeadDetail";
 import { inputClass } from "@/components/forms/Field";
@@ -34,11 +34,14 @@ function AdminPage() {
   const load = useCallback(async () => {
     setError("");
     try {
-      const rows = await listLeads();
-      setLeads(rows);
+      const [page, aggregate] = await Promise.all([
+        base44.entities.Lead.list({ sort: "-created_date", limit: 200 }),
+        base44.entities.Lead.aggregate({ groupBy: "status" }),
+      ]);
+      setLeads(page.items ?? []);
       const next = {};
-      rows.forEach((row) => {
-        next[row.status] = (next[row.status] || 0) + 1;
+      (aggregate.rows ?? []).forEach((row) => {
+        next[row.status] = row.count;
       });
       setCounts(next);
     } catch (err) {

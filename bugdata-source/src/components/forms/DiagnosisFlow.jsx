@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { createLead } from "@/lib/leads";
+import { base44 } from "@/api/base44Client";
 import Field, { inputClass } from "@/components/forms/Field";
 import { DIAGNOSIS_DRAGS, TEAM_SIZES, WHATSAPP_URL } from "@/lib/site";
 
@@ -54,7 +54,7 @@ export default function DiagnosisFlow() {
     setSubmitting(true);
     setError("");
     try {
-      await createLead({
+      await base44.entities.Lead.create({
         full_name: answers.full_name.trim(),
         business_name: answers.business_name.trim(),
         email: answers.email.trim(),
@@ -64,6 +64,7 @@ export default function DiagnosisFlow() {
         team_size: answers.team_size,
         message: `Diagnosis — biggest drag: ${dragLabel}. ${answers.detail.trim()}`,
         source: "diagnosis",
+        status: "new",
       });
       setDone(true);
     } catch (err) {
