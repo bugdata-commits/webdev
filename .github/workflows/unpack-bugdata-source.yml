@@ -3,6 +3,9 @@ name: Preserve and unpack BugData source archive
 on:
   push:
     branches: [main]
+    paths:
+      - 'bugdata-site-8f2c1d.zip'
+      - '.github/workflows/unpack-bugdata-source.yml'
   workflow_dispatch:
 
 permissions:
