@@ -3,7 +3,7 @@ export const LOGO_URL =
 export const WHATSAPP_URL = "https://wa.me/263717051860";
 export const PHONE_DISPLAY = "+263 71 705 1860";
 export const HERO_IMAGE =
-  "/images/bugdata-local-business-hero.webp";
+  "/images/bugdata-hero-background.svg";
 export const PROCESS_IMAGE =
   "/images/bugdata-operations-hero.webp";
 
