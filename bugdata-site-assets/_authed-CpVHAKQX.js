@@ -1,0 +1,1 @@
+import{C as e}from"./index-DsxGV5p_.js";var t=e;export{t as errorComponent};
