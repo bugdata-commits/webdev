@@ -1,11 +1,11 @@
 export const LOGO_URL =
-  "https://base44.app/api/apps/6b316a9bb516aaafb838d995/files/mp/public/6b316a9bb516aaafb838d995/a9d16bbc9e912b6ae08ffdef4d478731_bugdata-logo.png";
+  "/bugdata-logo.png";
 export const WHATSAPP_URL = "https://wa.me/263717051860";
 export const PHONE_DISPLAY = "+263 71 705 1860";
 export const HERO_IMAGE =
-  "https://media.base44.com/images/public/6b316a9bb516aaafb838d995/a3278a74bb5809832514a133f1bcb566_generated_365b2944.png";
+  "/images/bugdata-local-business-hero.webp";
 export const PROCESS_IMAGE =
-  "https://media.base44.com/images/public/6b316a9bb516aaafb838d995/c83a51b8a30835ee7383efccf5c32421_generated_46b35ec2.png";
+  "/images/bugdata-operations-hero.webp";
 
 export const NAV = [
   { label: "Home", to: "/" },
