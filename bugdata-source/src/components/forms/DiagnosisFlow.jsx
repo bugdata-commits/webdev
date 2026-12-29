@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { createLead } from "@/lib/leads";
 import Field, { inputClass } from "@/components/forms/Field";
 import { DIAGNOSIS_DRAGS, TEAM_SIZES, WHATSAPP_URL } from "@/lib/site";
 
@@ -54,7 +54,7 @@ export default function DiagnosisFlow() {
     setSubmitting(true);
     setError("");
     try {
-      await base44.entities.Lead.create({
+      await createLead({
         full_name: answers.full_name.trim(),
         business_name: answers.business_name.trim(),
         email: answers.email.trim(),
