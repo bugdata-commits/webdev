@@ -120,8 +120,6 @@ export default function Hero() {
             <span className="absolute -bottom-px -right-px h-3 w-3 border-b border-r border-[hsl(var(--mint))]" />
           </div>
         </div>
-
-   </dl>
       </div>
     </section>
   );
