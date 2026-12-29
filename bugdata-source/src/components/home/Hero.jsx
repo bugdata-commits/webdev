@@ -34,10 +34,10 @@ export default function Hero() {
       <div
         ref={parallaxRef}
         aria-hidden="true"
-        className="bd-hero-parallax pointer-events-none absolute -inset-y-10 inset-x-0 -z-10 bg-cover bg-[center_42%] opacity-35 lg:hidden"
+        className="bd-hero-parallax pointer-events-none absolute -inset-y-10 inset-x-0 -z-10 bg-cover bg-[center_28%] opacity-90 lg:hidden"
         style={{ backgroundImage: `url("${HERO_MOBILE_IMAGE}")` }}
       />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[hsl(var(--ink))]/75 via-[hsl(var(--ink))]/90 to-[hsl(var(--ink))] lg:hidden" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[hsl(var(--ink))]/25 via-[hsl(var(--ink))]/42 to-[hsl(var(--ink))]/65 lg:hidden" />
       <div className="bd-grid-lines pointer-events-none absolute inset-0 -z-10 opacity-40" />
       <div aria-hidden="true" className="bd-pond-ripple pointer-events-none absolute right-[8%] top-[34%] -z-10 h-48 w-48 opacity-70 sm:right-[16%] lg:right-[12%]" />
       <div className="pointer-events-none absolute -top-40 right-[-8%] -z-10 h-[440px] w-[440px] rounded-full bg-[hsl(var(--mint))]/10 blur-[130px]" />
