@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { createLead } from "@/lib/leads";
 import Field, { inputClass } from "@/components/forms/Field";
 import { SERVICE_OPTIONS, WHATSAPP_URL } from "@/lib/site";
 
@@ -32,7 +32,7 @@ export default function ContactForm({ defaultInterest = "" }) {
     }
     setState({ submitting: true, error: "", done: false });
     try {
-      await base44.entities.Lead.create({ ...form, source: "contact", status: "new" });
+      await createLead({ ...form, source: "contact" });
       setState({ submitting: false, error: "", done: true });
       setForm({ ...EMPTY, service_interest: defaultInterest });
     } catch (err) {
