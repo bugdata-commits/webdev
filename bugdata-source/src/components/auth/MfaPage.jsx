@@ -1,183 +1,101 @@
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
+import { ShieldCheck, Smartphone } from "lucide-react";
+import { supabase } from "@/lib/supabase";
+import { AuthLayout } from "@/components/auth/AuthLayout";
+import { AuthError, SubmitButton } from "@/components/auth/parts";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loader2, Lock, Mail } from "lucide-react";
-import { GoogleIcon } from "@/components/auth/GoogleIcon";
-import { MfaFlow } from "@/components/auth/MfaFlow";
-import { MfaManage } from "@/components/auth/MfaManage";
-import { MfaHeader, MfaNotice, MfaScreen, useAppInfo } from "@/components/auth/MfaParts";
-import { getAppParams } from "@/lib/app-params";
-import { MfaError, finishSignIn, resumeMfa, signInToManageMfa, signInWithProvider } from "@/lib/authMfaFlow";
 import { safeReturnTo } from "@/lib/authReturnTo";
 
-const PROVIDERS = [
-  { id: "google", flag: "enable_google_login", name: "Google" },
-  { id: "microsoft", flag: "enable_microsoft_login", name: "Microsoft" },
-  { id: "facebook", flag: "enable_facebook_login", name: "Facebook" },
-  { id: "apple", flag: "enable_apple_login", name: "Apple" },
-];
-
-// Sign-in with a one-time email code that opens factor management: no SDK or seeded helper covers it.
-async function post(path, body) {
-  const { appId } = getAppParams();
-  if (!/^[a-f0-9]{24}$/i.test(appId)) throw new Error("Invalid app ID");
-  const response = await fetch(`/api/apps/${appId}/${path}`, {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json", "X-App-Mfa-Action": "manage" },
-    body: JSON.stringify(body),
-  });
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok) throw new MfaError(result.error?.message || result.detail || "Something went wrong. Try again.", response.status);
-  return result;
-}
-const emailCode = (step, body) => post(step === "verify" ? "auth/email-codes/verifications" : "auth/email-codes", body);
-
-// The /mfa page: finishes a Google, Microsoft, Facebook, Apple or SSO sign-in that needs a second step
-// (?mfa_code=…), and opened directly it is the two-factor authentication settings page.
 export function MfaPage() {
   const returnTo = safeReturnTo();
-  const [challenge, setChallenge] = useState(null);
-  const [managing, setManaging] = useState(null);
-  const [resuming, setResuming] = useState(true);
-  const [error, setError] = useState(null);
+  const [factor, setFactor] = useState(null);
+  const [enrollment, setEnrollment] = useState(null);
+  const [code, setCode] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
-    resumeMfa()
-      .then((result) => {
-        // A remembered device signs in straight away; otherwise continue the second step here.
-        if (result?.access_token) return finishSignIn(result.access_token, returnTo);
-        if (result) setChallenge(result);
-        setResuming(false);
-      })
-      .catch((err) => { setError(err); setResuming(false); });
+    let active = true;
+    (async () => {
+      const { data, error: listError } = await supabase.auth.mfa.listFactors();
+      if (!active) return;
+      if (listError) setError(listError.message);
+      else {
+        const verified = data.totp?.find((item) => item.status === "verified");
+        if (verified) {
+          setFactor(verified);
+          const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: verified.id });
+          if (challengeError) setError(challengeError.message);
+          else setEnrollment({ challengeId: challenge.id, factorId: verified.id, qr: null, secret: null, existing: true });
+        }
+      }
+      setLoading(false);
+    })();
+    return () => { active = false; };
   }, []);
 
-  if (resuming) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
-      </div>
-    );
-  }
-  return (
-    <MfaScreen>
-      {managing ? <MfaManage session={managing} returnTo={returnTo} />
-        : challenge ? <MfaFlow challenge={challenge} returnTo={returnTo} onManage={setManaging} />
-        : <ConfirmIdentity returnTo={returnTo} onChallenge={setChallenge} initialError={error} />}
-    </MfaScreen>
-  );
-}
-
-// Changing two-factor settings starts with a fresh sign-in, then a code from an enrolled method.
-function ConfirmIdentity({ returnTo, onChallenge, initialError }) {
-  const info = useAppInfo();
-  const options = info ? info.auth_config || {} : null;
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState(initialError);
-  const [busy, setBusy] = useState(false);
-  const [code, setCode] = useState("");
-  const [codeSent, setCodeSent] = useState(false);
-  const [requested, setRequested] = useState(false);
-  const withPassword = options?.enable_username_password;
-  const withCode = options?.enable_email_code_login;
-
-  const sendCode = async () => {
-    if (!email) return setError(new Error("Enter your email to get a sign-in code"));
-    setError(null);
-    setBusy(true);
-    try {
-      await emailCode("request", { email });
-      setCode("");
-      setCodeSent(true);
-    } catch (err) {
-      setError(err);
-    }
+  async function beginSetup() {
+    setBusy(true); setError("");
+    const { data, error: enrollError } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: "BugData authenticator" });
     setBusy(false);
-  };
+    if (enrollError) return setError(enrollError.message);
+    setEnrollment({ factorId: data.id, challengeId: null, qr: data.totp.qr_code, secret: data.totp.secret, existing: false });
+  }
 
-  const submit = async (e) => {
-    e.preventDefault();
-    if (!codeSent && !withPassword) return sendCode();
-    setError(null);
-    setBusy(true);
-    try {
-      const result = await (codeSent ? emailCode("verify", { email, code }) : signInToManageMfa(email, password));
-      if (result.mfa_required) return onChallenge(result);
-      // An address with no approved account gets a private app's access request, not a challenge.
-      if (!result.pending_approval) throw new Error("Something went wrong. Try again.");
-      await post("access-requests", { confirmation_token: result.confirmation_token });
-      setRequested(true);
-      setBusy(false);
-    } catch (err) {
-      setError(err);
-      setBusy(false);
+  async function verify(event) {
+    event.preventDefault();
+    if (!enrollment || code.trim().length !== 6) return setError("Enter the six-digit code from your authenticator app.");
+    setBusy(true); setError("");
+    let challengeId = enrollment.challengeId;
+    if (!challengeId) {
+      const { data, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: enrollment.factorId });
+      if (challengeError) { setBusy(false); return setError(challengeError.message); }
+      challengeId = data.id;
     }
-  };
+    const { error: verifyError } = await supabase.auth.mfa.verify({
+      factorId: enrollment.factorId, challengeId, code: code.trim(),
+    });
+    setBusy(false);
+    if (verifyError) return setError(verifyError.message);
+    if (!enrollment.existing) setDone(true);
+    else window.location.assign(returnTo);
+  }
 
-  const withProvider = (provider) => signInWithProvider(provider, returnTo, { manage: true }).catch(setError);
-  const providers = options ? PROVIDERS.filter((provider) => options[provider.flag] ?? provider.id === "google") : [];
+  async function removeFactor() {
+    if (!factor) return;
+    setBusy(true);
+    const { error: removeError } = await supabase.auth.mfa.unenroll({ factorId: factor.id });
+    setBusy(false);
+    if (removeError) setError(removeError.message);
+    else { setFactor(null); setEnrollment(null); }
+  }
 
-  return (
-    <>
-      <MfaHeader title={info && `Welcome to ${info.name || "the app"}`} description="Sign in to continue" />
-      <MfaNotice error={error} />
-      {requested && <p role="status" className="mb-4 text-sm text-center text-muted-foreground">Your access request was sent. Once it's approved, sign in here to set up two-step verification.</p>}
-      {!options && !error && <Loader2 className="mx-auto w-6 h-6 animate-spin text-muted-foreground" />}
-      {options && (
-        <div className="space-y-4">
-          {providers.map((provider) => (
-            <Button key={provider.id} variant="outline" className="w-full h-12 text-sm font-medium" onClick={() => withProvider(provider.id)}>
-              {provider.id === "google" && <GoogleIcon className="w-5 h-5 mr-2" />}
-              Continue with {provider.name}
-            </Button>
-          ))}
-          {(options.enable_sso_login || options.use_workspace_sso) && (
-            <Button variant="outline" className="w-full h-12 text-sm font-medium" onClick={() => withProvider("sso")}>
-              Continue with SSO
-            </Button>
-          )}
-          {(withPassword || withCode) && (
-            <form onSubmit={submit} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="mfa-email">Email</Label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
-                  <Input id="mfa-email" type="email" autoComplete="email" placeholder="you@example.com" value={email}
-                    onChange={(e) => setEmail(e.target.value)} className="pl-10 h-12" required />
-                </div>
-              </div>
-              {codeSent ? (
-                <div className="space-y-2 session-record-block">
-                  <Label htmlFor="mfa-email-code">Code from your email</Label>
-                  <Input id="mfa-email-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="123456" value={code}
-                    onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} className="h-12" required />
-                </div>
-              ) : withPassword && (
-                <div className="space-y-2">
-                  <Label htmlFor="mfa-password">Password</Label>
-                  <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
-                    <Input id="mfa-password" type="password" autoComplete="current-password" placeholder="••••••••" value={password}
-                      onChange={(e) => setPassword(e.target.value)} className="pl-10 h-12" required />
-                  </div>
-                </div>
-              )}
-              <Button type="submit" className="w-full h-12 font-medium" disabled={busy}>
-                {busy && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                {codeSent || withPassword ? "Continue" : "Email me a sign-in code"}
-              </Button>
-              {withCode && (codeSent || withPassword) && (
-                <Button type="button" variant="outline" className="w-full h-12 font-medium" disabled={busy} onClick={sendCode}>
-                  {codeSent ? "Send a new code" : "Email me a sign-in code"}
-                </Button>
-              )}
-            </form>
-          )}
-        </div>
-      )}
-    </>
-  );
+  if (loading) return <AuthLayout icon={ShieldCheck} title="Two-step verification" subtitle="Checking your account security"><p className="text-center text-sm text-muted-foreground">Loading security settings…</p></AuthLayout>;
+  if (done) return <AuthLayout icon={ShieldCheck} title="Two-step verification enabled" subtitle="Your authenticator is now linked to your BugData account"><Link to="/" className="block text-center text-sm text-primary hover:underline">Continue</Link></AuthLayout>;
+
+  return <AuthLayout icon={ShieldCheck} title="Two-step verification" subtitle="Secure your BugData account with an authenticator app">
+    <AuthError>{error}</AuthError>
+    {enrollment?.qr && <div className="space-y-3 text-center">
+      <img src={enrollment.qr} alt="Authenticator setup QR code" className="mx-auto h-44 w-44 rounded bg-white p-2" />
+      <p className="text-xs text-muted-foreground">Scan with your authenticator app, or enter this setup key manually.</p>
+      <code className="block break-all rounded border p-3 text-xs">{enrollment.secret}</code>
+    </div>}
+    {enrollment ? <form onSubmit={verify} className="mt-4 space-y-3">
+      <Label htmlFor="mfa-code">Six-digit authenticator code</Label>
+      <Input id="mfa-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))} required />
+      <SubmitButton busy={busy} busyLabel="Verifying…">Verify code</SubmitButton>
+    </form> : factor ? <div className="space-y-3">
+      <p className="text-sm text-muted-foreground">An authenticator is already linked. Enter its current code to continue.</p>
+      <button type="button" disabled={busy} onClick={removeFactor} className="text-xs text-destructive underline">Remove authenticator</button>
+    </div> : <div className="space-y-4">
+      <p className="text-sm text-muted-foreground">Use an authenticator app to generate a fresh sign-in code when you access your account.</p>
+      <SubmitButton busy={busy} busyLabel="Starting setup…"><Smartphone className="mr-2 inline h-4 w-4" />Set up authenticator</SubmitButton>
+      <button type="button" onClick={beginSetup} disabled={busy} className="w-full text-sm text-primary underline">Begin setup</button>
+    </div>}
+    <p className="mt-5 text-center text-sm"><Link to="/" className="text-muted-foreground hover:text-foreground">Return to BugData</Link></p>
+  </AuthLayout>;
 }
