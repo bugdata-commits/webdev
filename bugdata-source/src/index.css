@@ -118,7 +118,10 @@
   }
 
   .bd-pond-ripple::before,
-  .bd-pond-ripple::after {
+  .bd-pond-ripple::after,
+  .bd-hero-parallax,
+  .bd-pond-ripple,
+  .bd-bee-art {
     content: "";
     position: absolute;
     inset: 12%;
@@ -134,6 +137,40 @@
   @keyframes bd-ripple {
     0% { transform: scale(0.28); opacity: 0.65; }
     75%, 100% { transform: scale(1.5); opacity: 0; }
+  }
+
+
+  .bd-hero-parallax {
+    background-size: 108% 108%;
+    animation: bd-hero-drift 18s ease-in-out infinite alternate;
+  }
+
+  .bd-pond-ripple {
+    animation: bd-ripple-breathe 8s ease-in-out infinite;
+  }
+
+  .bd-pond-ripple::before {
+    box-shadow: 0 0 18px hsl(var(--mint) / 0.12);
+  }
+
+  @keyframes bd-hero-drift {
+    from { background-position: 50% 27%; }
+    to { background-position: 53% 34%; }
+  }
+
+  @keyframes bd-ripple-breathe {
+    0%, 100% { opacity: 0.42; transform: scale(0.94); }
+    50% { opacity: 0.85; transform: scale(1.04); }
+  }
+
+  .bd-bee-art {
+    animation: bd-bee-float 7s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @keyframes bd-bee-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(0.35deg); }
   }
 
   .bd-hairline {
