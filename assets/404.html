@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BugData</title></head>
+  <body>
+    <script>
+      (function () {
+        var route = location.pathname + location.search + location.hash;
+        try { sessionStorage.setItem("bugdata-pages-redirect", route); } catch (_) {}
+        location.replace("/");
+      })();
+    </script>
+  </body>
+</html>
