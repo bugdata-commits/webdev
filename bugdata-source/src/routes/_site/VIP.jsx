@@ -116,12 +116,6 @@ function VipMentorshipPage() {
           <div><p className="bd-mono text-[9px] uppercase tracking-[0.2em] opacity-65">Programme fee</p><p className="mt-2 text-2xl font-bold">US$49.97</p></div>
         </div>
       </section>
-        <div className="mx-auto grid max-w-[1400px] gap-6 px-5 py-7 text-center sm:grid-cols-3 sm:px-8 lg:px-10">
-          <div><p className="bd-mono text-[9px] uppercase tracking-[0.2em] opacity-65">Format</p><p className="mt-2 text-xl font-semibold">1-on-1 guidance</p></div>
-          <div><p className="bd-mono text-[9px] uppercase tracking-[0.2em] opacity-65">Duration</p><p className="mt-2 text-xl font-semibold">12-month journey</p></div>
-          <div><p className="bd-mono text-[9px] uppercase tracking-[0.2em] opacity-65">Approach</p><p className="mt-2 text-xl font-semibold">Learn by building</p></div>
-        </div>
-      </section>
 
       <section className="border-b border-[hsl(var(--paper))]/12">
         <div className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8 lg:px-10 lg:py-24">
