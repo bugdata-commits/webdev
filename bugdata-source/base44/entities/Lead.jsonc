@@ -1,0 +1,112 @@
+{
+  "name": "Lead",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Name of the person who made the enquiry"
+    },
+    "business_name": {
+      "type": "string",
+      "description": "The business they represent"
+    },
+    "email": {
+      "type": "string",
+      "description": "Email address for follow-up"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Phone or WhatsApp number"
+    },
+    "service_interest": {
+      "type": "string",
+      "description": "Which service line they asked about"
+    },
+    "bottleneck": {
+      "type": "string",
+      "description": "The problem they described in their own words"
+    },
+    "team_size": {
+      "type": "string",
+      "description": "How many people work in the business"
+    },
+    "budget_range": {
+      "type": "string",
+      "description": "Budget range if they shared one"
+    },
+    "timeline": {
+      "type": "string",
+      "description": "When they would like to start"
+    },
+    "message": {
+      "type": "string",
+      "description": "Full enquiry message"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "contact",
+        "diagnosis"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "contact",
+      "description": "Which form the enquiry arrived from"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "contacted",
+        "proposal",
+        "won",
+        "lost"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "purple",
+        "green",
+        "gray"
+      ],
+      "default": "new",
+      "description": "Where the enquiry sits in the pipeline"
+    },
+    "admin_notes": {
+      "type": "string",
+      "description": "Internal notes, not shown to the client"
+    }
+  },
+  "required": [
+    "full_name",
+    "status",
+    "source"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
