@@ -1,0 +1,55 @@
+name: Preserve and unpack BugData source archive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bugdata-site-8f2c1d.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bugdata-source-unpack
+  cancel-in-progress: false
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Validate and unpack the committed source ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s bugdata-site-8f2c1d.zip
+          unzip -tq bugdata-site-8f2c1d.zip
+          rm -rf bugdata-source
+          mkdir -p bugdata-source
+          unzip -q bugdata-site-8f2c1d.zip -d bugdata-source
+          test -f bugdata-source/package.json
+          test -d bugdata-source/src/routes
+          echo "Archive entries: $(unzip -Z1 bugdata-site-8f2c1d.zip | wc -l)"
+          echo "Source files: $(find bugdata-source -type f | wc -l)"
+          echo "Route files:"
+          find bugdata-source/src/routes -type f -maxdepth 3 | sort
+
+      - name: Commit extracted source without replacing the live site
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bugdata-source
+          if git diff --cached --quiet; then
+            echo "Extracted source is already current."
+            exit 0
+          fi
+          git commit -m "Preserve full BugData ZIP source for migration"
+          git push origin HEAD:main
