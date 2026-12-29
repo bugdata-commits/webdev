@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Trash2 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { updateLead, deleteLead } from "@/lib/leads";
 import { inputClass } from "@/components/forms/Field";
 
 const STATUSES = ["new", "contacted", "proposal", "won", "lost"];
@@ -21,7 +21,7 @@ export default function LeadDetail({ lead, onChanged, onDeleted }) {
     setSaving(true);
     setError("");
     try {
-      await base44.entities.Lead.update(lead.id, { status, admin_notes: notes });
+      await updateLead(lead.id, { status, admin_notes: notes });
       await onChanged();
     } catch (err) {
       setError("Could not save. Try again.");
@@ -33,7 +33,7 @@ export default function LeadDetail({ lead, onChanged, onDeleted }) {
   async function remove() {
     if (!window.confirm("Delete this enquiry permanently?")) return;
     try {
-      await base44.entities.Lead.delete(lead.id);
+      await deleteLead(lead.id);
       onDeleted();
     } catch (err) {
       setError("Could not delete this enquiry.");
