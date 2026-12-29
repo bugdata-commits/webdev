@@ -104,6 +104,38 @@
     background-size: 72px 72px;
   }
 
+
+  .bd-hero-parallax {
+    will-change: transform;
+    transform: translate3d(0, 0, 0) scale(1.12);
+    transition: opacity 300ms ease;
+  }
+
+  .bd-pond-ripple {
+    border-radius: 9999px;
+    background: radial-gradient(circle, hsl(var(--mint) / 0.12) 0 8%, transparent 9% 100%);
+    filter: drop-shadow(0 0 22px hsl(var(--mint) / 0.12));
+  }
+
+  .bd-pond-ripple::before,
+  .bd-pond-ripple::after {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    border: 1px solid hsl(var(--mint) / 0.26);
+    border-radius: 9999px;
+    animation: bd-ripple 6s cubic-bezier(0.12, 0.6, 0.3, 1) infinite;
+  }
+
+  .bd-pond-ripple::after {
+    animation-delay: 3s;
+  }
+
+  @keyframes bd-ripple {
+    0% { transform: scale(0.28); opacity: 0.65; }
+    75%, 100% { transform: scale(1.5); opacity: 0; }
+  }
+
   .bd-hairline {
     border-color: hsl(var(--foreground) / 0.14);
   }
@@ -167,7 +199,9 @@
     scroll-behavior: auto;
   }
   .bd-marquee-track,
-  .bd-fade-in {
+  .bd-fade-in,
+  .bd-pond-ripple::before,
+  .bd-pond-ripple::after {
     animation: none;
   }
 }
