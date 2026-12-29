@@ -100,7 +100,7 @@ export default function Hero() {
               <Image
                 src={HERO_IMAGE}
                 alt="A glowing bee flying through a luminous honeycomb network"
-                className="aspect-[4/5] w-full object-cover"
+                className="bd-bee-art aspect-[4/5] w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--ink))]/85 via-[hsl(var(--ink))]/10 to-transparent" />
               <div className="absolute left-4 top-4 flex items-center gap-2 border border-[hsl(var(--paper))]/20 bg-[hsl(var(--ink))]/60 px-2.5 py-1.5 backdrop-blur">
