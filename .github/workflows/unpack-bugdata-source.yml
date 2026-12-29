@@ -3,8 +3,6 @@ name: Preserve and unpack BugData source archive
 on:
   push:
     branches: [main]
-    paths:
-      - "bugdata-site-8f2c1d.zip"
   workflow_dispatch:
 
 permissions:
