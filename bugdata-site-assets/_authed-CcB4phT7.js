@@ -1,0 +1,1 @@
+import{C as e}from"./index-J-8S58if.js";var t=e;export{t as errorComponent};
