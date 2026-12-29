@@ -17,6 +17,7 @@ export default defineConfig({
     }),
     react(),
   ],
+  publicDir: path.resolve(root, "../assets"),
   resolve: {
     alias: { "@": path.resolve(root, "src") },
   },
