@@ -4,15 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite dev",
+    "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "lint": "eslint . --quiet",
-    "lint:fix": "eslint . --fix",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint src --quiet"
   },
   "dependencies": {
-    "@base44/sdk": "^0.8.72",
-    "@base44/vite-plugin": "^1.0.57",
     "@hello-pangea/dnd": "^18.0.1",
     "@hookform/resolvers": "^5.9.1",
     "@radix-ui/react-accordion": "^1.2.3",
@@ -49,8 +46,6 @@
     "@tanstack/ai-react": "^1.0.2",
     "@tanstack/react-query": "^5.84.1",
     "@tanstack/react-router": "^1.170.0",
-    "@tanstack/react-router-ssr-query": "1.167.3",
-    "@tanstack/react-start": "^1.168.60",
     "canvas-confetti": "^1.9.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -80,7 +75,8 @@
     "tailwindcss-animate": "^1.0.7",
     "three": "^0.171.0",
     "vaul": "^1.1.2",
-    "zod": "~4.6.7"
+    "zod": "~4.6.7",
+    "@tanstack/router-plugin": "^1.170.0"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.54.6",
