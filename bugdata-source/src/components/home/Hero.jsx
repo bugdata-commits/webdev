@@ -21,14 +21,14 @@ export default function Hero() {
       <div className="relative mx-auto max-w-[1400px] px-5 pb-8 pt-10 sm:px-8 sm:pt-14 lg:px-10 lg:pb-0 lg:pt-20">
         <div className="grid items-center gap-9 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
           <div className="bd-fade-in min-w-0">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 lg:justify-start">
               <span className="h-1.5 w-1.5 shrink-0 bg-[hsl(var(--mint))]" />
               <span className="bd-mono text-[hsl(var(--paper))]/65">Business efficiency</span>
               <span className="bd-mono text-[hsl(var(--paper))]/30">/</span>
               <span className="bd-mono text-[hsl(var(--paper))]/65">Clients worldwide</span>
             </div>
 
-            <h1 className="bd-display mt-6 max-w-[12ch] text-[clamp(2.65rem,8.2vw,6.1rem)] text-[hsl(var(--paper))]">
+            <h1 className="bd-display mx-auto mt-6 max-w-[12ch] text-center text-[clamp(2.65rem,8.2vw,6.1rem)] text-[hsl(var(--paper))] lg:mx-0 lg:text-left">
               Save time.
               <br />
               Cut costs.
@@ -38,13 +38,13 @@ export default function Hero() {
               </span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-[clamp(0.98rem,1.3vw,1.2rem)] leading-[1.65] text-[hsl(var(--paper))]/75">
+            <p className="mx-auto mt-6 max-w-xl text-center text-[clamp(0.98rem,1.3vw,1.2rem)] leading-[1.65] text-[hsl(var(--paper))]/75 lg:mx-0 lg:text-left">
               Most businesses do not lose money in one big decision. They lose it in the small gaps: enquiries that go
               cold, admin that repeats itself, customers who never find you. We find those gaps and close them with
               systems that fit how you already work.
             </p>
 
-            <div className="mt-7 flex flex-col gap-3 min-[520px]:flex-row min-[520px]:items-stretch">
+            <div className="mx-auto mt-7 flex max-w-xl flex-col gap-3 min-[520px]:flex-row min-[520px]:items-stretch lg:mx-0">
               <Link
                 to="/diagnosis"
                 className="group flex min-h-14 min-w-0 flex-1 items-center justify-between gap-4 bg-[hsl(var(--mint))] px-5 py-4 text-[hsl(var(--ink))] transition-colors hover:bg-[hsl(var(--paper))] sm:px-6"
@@ -61,9 +61,9 @@ export default function Hero() {
               </Link>
             </div>
 
-            <ul className="mt-8 grid gap-2.5 border-t border-[hsl(var(--paper))]/15 pt-4 sm:grid-cols-3 sm:gap-3 lg:mt-10 lg:pt-5">
+            <ul className="mx-auto mt-8 grid max-w-xl gap-2.5 border-t border-[hsl(var(--paper))]/15 pt-4 sm:grid-cols-3 sm:gap-3 lg:mx-0 lg:mt-10 lg:pt-5">
               {PROOF.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-xs leading-relaxed text-[hsl(var(--paper))]/65">
+                <li key={item} className="flex items-start justify-center gap-2 text-center text-xs leading-relaxed text-[hsl(var(--paper))]/65 lg:justify-start lg:text-left">
                   <span className="mt-1.5 h-1 w-1 shrink-0 bg-[hsl(var(--mint))]" />
                   {item}
                 </li>
@@ -101,7 +101,7 @@ export default function Hero() {
           {STATS.map((stat) => (
             <div
               key={stat.label}
-              className="flex items-baseline gap-2 border-b border-[hsl(var(--paper))]/10 py-4 sm:gap-3 sm:border-b-0 sm:border-r sm:py-5 sm:last:border-r-0 sm:px-5 sm:first:pl-0"
+              className="flex items-baseline justify-center gap-2 border-b border-[hsl(var(--paper))]/10 py-4 text-center sm:gap-3 sm:border-b-0 sm:border-r sm:py-5 sm:last:border-r-0 sm:px-5 sm:first:pl-0 lg:justify-start lg:text-left"
             >
               <dt className="bd-display text-2xl text-[hsl(var(--mint))]">{stat.value}</dt>
               <dd className="bd-mono text-[8px] leading-relaxed text-[hsl(var(--paper))]/55 sm:text-[9px]">{stat.label}</dd>
