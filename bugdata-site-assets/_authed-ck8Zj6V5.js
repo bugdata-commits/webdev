@@ -1,0 +1,1 @@
+import{C as e}from"./index-nPlheumz.js";var t=e;export{t as errorComponent};
