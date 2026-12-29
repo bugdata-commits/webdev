@@ -6,6 +6,16 @@ import { createQueryClient } from "@/lib/query-client";
 import { getRouter } from "@/router";
 import "@/index.css";
 
+try {
+  const pending = sessionStorage.getItem("bugdata-pages-redirect");
+  sessionStorage.removeItem("bugdata-pages-redirect");
+  if (pending && pending.startsWith("/") && !pending.startsWith("//") && window.location.pathname === "/") {
+    window.history.replaceState(null, "", pending);
+  }
+} catch {
+  // The home route still works if storage is disabled.
+}
+
 const queryClient = createQueryClient();
 const router = getRouter(queryClient);
 
