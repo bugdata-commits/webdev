@@ -23,6 +23,7 @@ export default defineConfig({
   },
   build: {
     outDir: "dist",
+    assetsDir: "bugdata-site-assets",
     emptyOutDir: true,
     sourcemap: false,
   },
