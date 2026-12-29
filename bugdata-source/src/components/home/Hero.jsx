@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Image } from "@/components/ui/image";
-import { HERO_IMAGE, STATS } from "@/lib/site";
+import { HERO_IMAGE, HERO_MOBILE_IMAGE, STATS } from "@/lib/site";
 
 const PROOF = ["Fixed scope, agreed price", "One bottleneck at a time", "Built in Zimbabwe, delivered worldwide"];
 
@@ -35,7 +35,7 @@ export default function Hero() {
         ref={parallaxRef}
         aria-hidden="true"
         className="bd-hero-parallax pointer-events-none absolute -inset-y-10 inset-x-0 -z-10 bg-cover bg-[center_42%] opacity-35 lg:hidden"
-        style={{ backgroundImage: `url("${HERO_IMAGE}")` }}
+        style={{ backgroundImage: `url("${HERO_MOBILE_IMAGE}")` }}
       />
       <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[hsl(var(--ink))]/75 via-[hsl(var(--ink))]/90 to-[hsl(var(--ink))] lg:hidden" />
       <div className="bd-grid-lines pointer-events-none absolute inset-0 -z-10 opacity-40" />
@@ -99,7 +99,7 @@ export default function Hero() {
             <div className="relative overflow-hidden border border-[hsl(var(--paper))]/15">
               <Image
                 src={HERO_IMAGE}
-                alt="Business owners reviewing work together in a calm, organised workspace"
+                alt="A glowing bee flying through a luminous honeycomb network"
                 className="aspect-[4/5] w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--ink))]/85 via-[hsl(var(--ink))]/10 to-transparent" />
