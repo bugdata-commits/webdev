@@ -1,0 +1,1 @@
+import{N as e}from"./index-XzejLKVF.js";import{t}from"./SiteLayout-A5sQTpDi.js";import{n}from"./createLucideIcon-46ivrKJ8.js";var r=n();function i(){return(0,r.jsx)(t,{children:(0,r.jsx)(e,{})})}export{i as component};
