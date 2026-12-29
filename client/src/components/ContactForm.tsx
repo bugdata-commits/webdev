@@ -1,7 +1,6 @@
 import { FormEvent, useState } from "react";
 import { Link } from "wouter";
 import { CheckCircle2, Send } from "lucide-react";
-import { PageIntro } from "@/pages/Sections";
 
 const SERVICE_OPTIONS = ["Website development","Web application","AI assistant or agent","Workflow automation","Digital marketing","SEO/GEO","Hosting and maintenance","Branding and creative design","Other"];
 const SUPABASE_URL = "https://maadakjelhkbqgkbwxsy.supabase.co";
@@ -66,7 +65,7 @@ export function Contact() {
     }
   }
   return <>
-    <PageIntro label="START A PROJECT" title={<>Let's make the<br/><em>work easier.</em></>} lead="Tell us what keeps repeating, stalling or taking time. Your enquiry is sent securely to Bugdata so we can follow up with a practical next step."/>
+    <section className="page-intro container"><span className="eyebrow">START A PROJECT</span><h1>Let's make the<br/><em>work easier.</em></h1><p>Tell us what keeps repeating, stalling or taking time. Your enquiry is sent securely to Bugdata so we can follow up with a practical next step.</p></section>
     <div className="container contact-layout">
       <aside className="contact-aside">
         <span className="eyebrow">WHAT HAPPENS NEXT</span><h2>A useful first conversation.</h2>
