@@ -4,6 +4,7 @@ import Ticker from "@/components/home/Ticker";
 import ProblemGrid from "@/components/home/ProblemGrid";
 import ServiceSlabs from "@/components/home/ServiceSlabs";
 import OfferBand from "@/components/home/OfferBand";
+import HomePricing from "@/components/home/HomePricing";
 import Outcomes from "@/components/home/Outcomes";
 import WorkGrid from "@/components/home/WorkGrid";
 import InsightsBand from "@/components/home/InsightsBand";
@@ -38,6 +39,7 @@ function HomePage() {
       <ProblemGrid />
       <ServiceSlabs />
       <OfferBand />
+      <HomePricing />
       <Outcomes />
       <WorkGrid limit={4} />
       <InsightsBand />
