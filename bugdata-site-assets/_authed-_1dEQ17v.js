@@ -1,0 +1,1 @@
+import{C as e}from"./index-DOwR6W_a.js";var t=e;export{t as errorComponent};
