@@ -13,6 +13,52 @@ const services = [
   { icon: Workflow, number: "02", label: "OPERATIONS SYSTEMS", title: "Automation that follows up for you.", copy: "Connect enquiries, reminders and repetitive admin so fewer important tasks depend on memory.", points: ["Lead capture and follow-up", "Admin and task automation", "Customer support workflows"], href: "/solutions/operations" },
   { icon: TrendingUp, number: "03", label: "SEARCH & CONTENT", title: "Help the right people find you.", copy: "Make your business easier to discover and give customers useful reasons to choose you.", points: ["Search visibility and SEO", "Useful website content", "Marketing and communication systems"], href: "/solutions/growth" },
 ];
+const pricingGroups = [
+  { title: "Social media management", note: "Starting packages", tiers: [
+    ["Essential", "$50", "Profile optimisation, 8 posts, captions and monthly overview."],
+    ["Consistency", "$150", "12–16 posts, content calendar, community replies and monthly report."],
+    ["Growth", "$400", "20 posts, short-form content planning, campaign coordination and engagement reporting."],
+    ["Full-service", "$800", "Multi-platform management, 30 content pieces, campaign direction, community management and monthly strategy review."],
+  ]},
+  { title: "Copywriting", note: "Per project / package", tiers: [
+    ["Quick Copy", "$25", "One short promotional caption, product description or business message."],
+    ["Content Pack", "$100", "A set of social captions, email copy or website section copy."],
+    ["Brand Voice", "$250", "Website page copy, brand messaging and a coordinated content set."],
+    ["Campaign Suite", "$500", "Campaign messaging, landing page copy, email sequence and multi-channel content."],
+  ]},
+  { title: "Content strategy", note: "Starting packages", tiers: [
+    ["Direction", "$50", "Audience and channel review with practical content recommendations."],
+    ["Content Plan", "$150", "Monthly calendar, content pillars, topics and publishing plan."],
+    ["Growth Engine", "$400", "Quarterly strategy, campaign themes, formats and performance review."],
+    ["Editorial Partner", "$800", "Ongoing editorial planning, campaign architecture, content governance and strategic reporting."],
+  ]},
+  { title: "SEO specialist", note: "Starting packages", tiers: [
+    ["SEO Starter", "$50", "Basic audit, keyword research and priority on-page fixes."],
+    ["Local Search", "$250", "Local keyword map, Google Business Profile guidance and key page optimisation."],
+    ["SEO Growth", "$600", "Technical and content audit, page optimisation, internal linking and monthly reporting."],
+    ["SEO Authority", "$1,200", "Broader technical SEO, content roadmap, authority development and ongoing performance analysis."],
+  ]},
+  { title: "Paid media specialist", note: "Starting packages", tiers: [
+    ["Campaign Launch", "$100", "Campaign setup, audience definition, tracking checks and launch support."],
+    ["Campaign Care", "$500", "Ongoing optimisation for one platform and regular performance reporting."],
+    ["Multi-channel Growth", "$1,500", "Multi-campaign management, creative testing, budget pacing and conversion analysis."],
+    ["Performance Partner", "$4,000", "Multi-platform strategy, advanced testing, funnel optimisation and executive performance reporting."],
+  ]},
+  { title: "Marketing analysis", note: "Starting packages", tiers: [
+    ["Snapshot", "$50", "Review of key channels and a concise findings summary."],
+    ["Market Review", "$150", "Competitor, audience and channel review with actionable recommendations."],
+    ["Growth Insights", "$400", "Campaign and funnel analysis, KPI dashboard and growth opportunities."],
+    ["Strategic Intelligence", "$800", "In-depth market and performance analysis, forecasting scenarios and strategic recommendations."],
+  ]},
+];
+const websiteTiers = [
+  ["Launch", "$24.99", "One-page business presence, mobile-friendly layout, contact links and launch guidance."],
+  ["Starter", "$49.97", "Up to 3 pages, responsive design, contact form and essential on-page SEO."],
+  ["Small Business", "$99.98", "Up to 5 pages, service or product sections, enquiry routing and social links."],
+  ["Business", "$300", "Up to 8 pages, expanded content structure, stronger SEO foundations and analytics setup."],
+  ["Professional", "$600", "Up to 15 pages, tailored design, richer integrations and content support."],
+  ["Enterprise", "$1,000", "Custom multi-page website, advanced functionality, integrations and launch support."],
+];
 const faqs = [
   ["What does Bugdata actually do?", "We build websites and connected systems that help businesses capture enquiries, follow up and reduce repetitive admin."],
   ["Do I need to know what needs fixing?", "No. Start by describing what keeps getting delayed, repeated or forgotten. We will help identify a practical first step."],
@@ -69,6 +115,36 @@ export default function Home() {
       <div className="vn-section-head"><div><span className="vn-eyebrow"><i/> WHAT WE BUILD</span><h2>Practical systems.<br/><em>Less chasing.</em></h2></div><p>Start with the part of the business that needs attention. We choose tools around the problem, not the other way round.</p></div>
       <div className="vn-service-grid">{services.map(({icon:Icon,number,label,title,copy,points,href})=><article className="vn-service-card" key={number}><div className="vn-service-top"><span className="vn-service-icon"><Icon size={22}/></span><span>{number}</span></div><span className="vn-service-label">{label}</span><h3>{title}</h3><p>{copy}</p><ul>{points.map(point=><li key={point}><Check size={14}/>{point}</li>)}</ul><Link className="vn-card-link" href={href}>Explore this service <ArrowRight size={15}/></Link></article>)}</div>
     </div></section>
+
+    <section className="home-pricing-section" id="pricing">
+      <div className="home-pricing-wrap">
+        <div className="home-pricing-heading">
+          <span className="vn-eyebrow"><i/> CLEAR OPTIONS. CLEAR STARTING POINTS.</span>
+          <h2>Choose the support.<br/><em>See the price.</em></h2>
+          <p>Browse the same package levels shown on our pricing page. Each package is a starting point; confirm the scope and any recurring or third-party costs before payment.</p>
+        </div>
+        <div className="home-pricing-category">
+          <div className="home-pricing-category-head"><span>01 — WEBSITE DESIGN & HOSTING</span><h3>Build your business online.</h3><p>Every website package includes free hosting. Domain registration, renewals, premium integrations and other third-party costs are confirmed separately where applicable.</p></div>
+          <div className="home-pricing-grid website">
+            {websiteTiers.map(([name, price, description], i) => <article className="home-price-card" key={name}>
+              <span className="home-price-number">{String(i + 1).padStart(2, "0")}</span><h4>{name}</h4><strong>{price}</strong><small>one-time build package</small><p>{description}</p>
+              <ul><li>Mobile-responsive design</li><li>Free hosting included</li><li>Contact / WhatsApp integration</li></ul>
+              <a className="home-price-link" href="https://www.paynow.co.zw/bug" target="_blank" rel="noopener noreferrer">Pay via Paynow <ArrowUpRight size={15}/></a>
+            </article>)}
+          </div>
+        </div>
+        {pricingGroups.map((group, groupIndex) => <div className="home-pricing-category" key={group.title}>
+          <div className="home-pricing-category-head"><span>{String(groupIndex + 2).padStart(2, "0")} — SERVICE PACKAGES</span><h3>{group.title}</h3><p>{group.note}. Final deliverables and timing are confirmed in your project scope.</p></div>
+          <div className="home-pricing-grid">
+            {group.tiers.map(([name, price, description], i) => <article className="home-price-card" key={name}>
+              <span className="home-price-number">{String(i + 1).padStart(2, "0")}</span><h4>{name}</h4><strong>{price}</strong><small>{group.note.toLowerCase()}</small><p>{description}</p>
+              <a className="home-price-link" href="https://www.paynow.co.zw/bug" target="_blank" rel="noopener noreferrer">Pay via Paynow <ArrowUpRight size={15}/></a>
+            </article>)}
+          </div>
+        </div>)}
+        <div className="home-pricing-footnote"><p><strong>Payment note:</strong> Paynow currently opens Bugdata’s dedicated bill-payment page. Enter the agreed package amount and include the package name or invoice reference. This is a manual bill-payment step, not an automatically pre-filled package checkout.</p><a href="/pricing">View pricing and scope notes <ArrowUpRight size={15}/></a></div>
+      </div>
+    </section>
 
     <section className="vn-why-section"><div className="vn-container">
       <div className="vn-section-head vn-why-head"><div><span className="vn-eyebrow"><i/> WHAT CHANGES</span><h2>More room for<br/><em>work that matters.</em></h2></div><p>The goal is not more software. It is fewer avoidable steps and a business that is easier to run.</p></div>
