@@ -42,8 +42,8 @@ export function Header() {
         <nav id="site-navigation" className={open ? "nav open" : "nav"} aria-label="Main navigation" onKeyDown={(event) => { if (event.key === "Escape" && open) { event.preventDefault(); close(); if (menuButtonRef.current?.getClientRects().length) menuButtonRef.current.focus(); } }}>
           <Link onClick={close} href="/">Home</Link>
           <Link onClick={close} href="/products">Shop &amp; Build</Link>
-          <Link onClick={close} href="/work-about">Our Work &amp; About</Link>
-          <Link onClick={close} href="/blog-vip">Blog &amp; VIP Tools</Link>
+          <Link onClick={close} href="/work">Our Work &amp; About</Link>
+          <Link onClick={close} href="/blog">Blog &amp; VIP Tools</Link>
           <Link onClick={close} href="/support">Client Portal</Link>
           <Link onClick={close} href="/events/build-launch-automate-2027">Events &amp; Boardroom</Link>
           <a className="nav-mobile-extra" href="/account.html" onClick={close}>Sign up / log in</a>
