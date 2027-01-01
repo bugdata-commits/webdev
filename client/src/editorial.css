@@ -1049,3 +1049,75 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .bd-hero-main{min-height:950px !important}
   .bd-hero-image{min-height:950px}
 }
+
+
+/* Cinematic scroll enhancement — progressive, content-first and motion-safe. */
+@supports (animation-timeline: view()) {
+  .blueprint-home > .vn-problem-section,
+  .blueprint-home > .vn-services-section,
+  .blueprint-home > .home-pricing-section,
+  .blueprint-home > .vn-why-section,
+  .blueprint-home > .vn-work-section,
+  .blueprint-home > .vn-faq-section,
+  .blueprint-home > .vn-cta-section {
+    animation-name: bd-section-arrive;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 26%;
+  }
+
+  .blueprint-home .vn-problem-grid > article,
+  .blueprint-home .vn-service-card,
+  .blueprint-home .home-price-card,
+  .blueprint-home .vn-why-grid > article {
+    animation-name: bd-card-arrive;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+  }
+
+  .blueprint-home .bd-hero-image picture img {
+    animation: bd-image-drift linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0% 55%;
+    transform-origin: center center;
+  }
+}
+
+@keyframes bd-section-arrive {
+  from { opacity: .35; transform: translate3d(0, 34px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes bd-card-arrive {
+  from { opacity: .45; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes bd-image-drift {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to { transform: scale(1.12) translate3d(0, -2.2%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-home > .vn-problem-section,
+  .blueprint-home > .vn-services-section,
+  .blueprint-home > .home-pricing-section,
+  .blueprint-home > .vn-why-section,
+  .blueprint-home > .vn-work-section,
+  .blueprint-home > .vn-faq-section,
+  .blueprint-home > .vn-cta-section,
+  .blueprint-home .vn-problem-grid > article,
+  .blueprint-home .vn-service-card,
+  .blueprint-home .home-price-card,
+  .blueprint-home .vn-why-grid > article,
+  .blueprint-home .bd-hero-image picture img {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
