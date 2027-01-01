@@ -80,7 +80,7 @@ export default function Home() {
           </div>
           <div className="bd-hero-actions">
             <ButtonLink href="/contact" dark>Book a Business Diagnosis</ButtonLink>
-            <Link className="bd-hero-secondary" href="/work-about">Explore Our Work <ArrowUpRight size={17}/></Link>
+            <Link className="bd-hero-secondary" href="/work">Explore Our Work <ArrowUpRight size={17}/></Link>
           </div>
           
         </div>
