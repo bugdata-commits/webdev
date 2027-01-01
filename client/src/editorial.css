@@ -1121,3 +1121,112 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     opacity: 1 !important;
   }
 }
+
+
+/* Webzim-inspired product and service CTA buttons — Bugdata brand adaptation. */
+.clean-v2 .vn-card-link,
+.clean-v2 .home-price-link,
+.clean-v2 .pillar-copy .text-link,
+.clean-v2 .project-copy .text-link,
+.build-shop-card .button,
+.product-card .button,
+.price-card .button,
+.clean-services-section .button,
+.clean-services-section .text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 0 24px;
+  border: 1px solid #1600E8;
+  border-radius: 2px;
+  background: #1600E8;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: .005em;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.clean-v2 .vn-card-link,
+.clean-v2 .home-price-link {
+  width: 100%;
+  margin-top: auto;
+}
+.clean-v2 .vn-card-link:hover,
+.clean-v2 .home-price-link:hover,
+.clean-v2 .pillar-copy .text-link:hover,
+.clean-v2 .project-copy .text-link:hover,
+.build-shop-card .button:hover,
+.product-card .button:hover,
+.price-card .button:hover,
+.clean-services-section .button:hover,
+.clean-services-section .text-link:hover {
+  border-color: #0800B8;
+  background: #0800B8;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.clean-v2 .vn-card-link svg,
+.clean-v2 .home-price-link svg,
+.clean-v2 .pillar-copy .text-link svg,
+.clean-v2 .project-copy .text-link svg,
+.build-shop-card .button svg,
+.product-card .button svg,
+.price-card .button svg,
+.clean-services-section .button svg,
+.clean-services-section .text-link svg {
+  flex: 0 0 auto;
+}
+.clean-v2 .vn-card-link:focus-visible,
+.clean-v2 .home-price-link:focus-visible,
+.clean-v2 .pillar-copy .text-link:focus-visible,
+.clean-v2 .project-copy .text-link:focus-visible,
+.build-shop-card .button:focus-visible,
+.product-card .button:focus-visible,
+.price-card .button:focus-visible,
+.clean-services-section .button:focus-visible,
+.clean-services-section .text-link:focus-visible {
+  outline: 3px solid #1600E8;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .clean-v2 .vn-card-link,
+  .clean-v2 .home-price-link,
+  .build-shop-card .button,
+  .product-card .button,
+  .price-card .button,
+  .clean-services-section .button,
+  .clean-services-section .text-link {
+    width: 100%;
+    min-height: 56px;
+    padding-inline: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clean-v2 .vn-card-link,
+  .clean-v2 .home-price-link,
+  .clean-v2 .pillar-copy .text-link,
+  .clean-v2 .project-copy .text-link,
+  .build-shop-card .button,
+  .product-card .button,
+  .price-card .button,
+  .clean-services-section .button,
+  .clean-services-section .text-link {
+    transition: none;
+  }
+  .clean-v2 .vn-card-link:hover,
+  .clean-v2 .home-price-link:hover,
+  .clean-v2 .pillar-copy .text-link:hover,
+  .clean-v2 .project-copy .text-link:hover,
+  .build-shop-card .button:hover,
+  .product-card .button:hover,
+  .price-card .button:hover,
+  .clean-services-section .button:hover,
+  .clean-services-section .text-link:hover {
+    transform: none;
+  }
+}
